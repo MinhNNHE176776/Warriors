@@ -24,7 +24,8 @@ test('compare released and optimized PC frame costs',async({browser},info)=>{
   }
   expect(errors).toEqual([]);results.variants.push({variant,scenes});await context.close();
  }
- const before=results.variants[0].scenes.reduce((n,s)=>n+s.renderCpuMs.mean,0),after=results.variants[1].scenes.reduce((n,s)=>n+s.renderCpuMs.mean,0);results.renderCpuReduction=1-after/before;
+ const before=results.variants[0].scenes.reduce((n,s)=>n+s.frameIntervalMs.mean,0),after=results.variants[1].scenes.reduce((n,s)=>n+s.frameIntervalMs.mean,0);results.frameIntervalReduction=1-after/before;
  fs.mkdirSync('test-results',{recursive:true});fs.writeFileSync('test-results/browser-performance.json',JSON.stringify(results,null,2)+'\n');console.log('PERFORMANCE '+JSON.stringify(results));
- expect(after,'Same-runner render CPU must improve by at least 20%').toBeLessThan(before*.8);
+ // Canvas commands may enqueue GPU work: RAF completion cadence is the comparison gate.
+ expect(after,'Same-runner completed frame intervals must improve by at least 20%').toBeLessThan(before*.8);
 });
