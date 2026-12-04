@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "kind": "runtime Canvas pixel tests; not a browser playtest",
+  "counts": {
+    "poses": 600,
+    "exteriors": 8,
+    "proximity": 8,
+    "layoutPairs": 28
+  },
+  "worstConnectedFraction": 0.995473474560927,
+  "worstPose": "Lionheart/run/0.15",
+  "elapsedMs": 12488
+}

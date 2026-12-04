@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "kind": "rig length, isolated limb alpha area and body isolation; native Canvas, not browser QA",
+  "models": 15,
+  "poses": 2040,
+  "bodyChecks": 8160,
+  "maxLengthError": 1.4210854715202004e-13,
+  "maxAreaDrift": 0.001177145850956296
+}

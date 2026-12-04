@@ -1,0 +1,493 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+      "/home/runner/work/Warriors/Warriors/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/runner/work/Warriors/Warriors/playwright.config.cjs",
+    "rootDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/MinhNNHE176776/Warriors/commit/0c93208a26a29605c915b497fd28bab8a00923b7",
+        "commitHash": "0c93208a26a29605c915b497fd28bab8a00923b7",
+        "buildHref": "https://github.com/MinhNNHE176776/Warriors/actions/runs/47386152503"
+      },
+      "gitCommit": {
+        "shortHash": "0c93208",
+        "hash": "0c93208a26a29605c915b497fd28bab8a00923b7",
+        "subject": "Keep PC character preview visible while browsing the expanded cast",
+        "body": "Keep PC character preview visible while browsing the expanded cast\n",
+        "author": {
+          "name": "Codex",
+          "email": "codex@openai.com",
+          "time": 1796404896000
+        },
+        "committer": {
+          "name": "Codex",
+          "email": "codex@openai.com",
+          "time": 1796404896000
+        },
+        "branch": "feat/rusty-origin"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/Warriors/Warriors/test-results/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/MinhNNHE176776/Warriors/commit/0c93208a26a29605c915b497fd28bab8a00923b7",
+            "commitHash": "0c93208a26a29605c915b497fd28bab8a00923b7",
+            "buildHref": "https://github.com/MinhNNHE176776/Warriors/actions/runs/47386152503"
+          },
+          "gitCommit": {
+            "shortHash": "0c93208",
+            "hash": "0c93208a26a29605c915b497fd28bab8a00923b7",
+            "subject": "Keep PC character preview visible while browsing the expanded cast",
+            "body": "Keep PC character preview visible while browsing the expanded cast\n",
+            "author": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796404896000
+            },
+            "committer": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796404896000
+            },
+            "branch": "feat/rusty-origin"
+          },
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/Warriors/Warriors/test-results/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/MinhNNHE176776/Warriors/commit/0c93208a26a29605c915b497fd28bab8a00923b7",
+            "commitHash": "0c93208a26a29605c915b497fd28bab8a00923b7",
+            "buildHref": "https://github.com/MinhNNHE176776/Warriors/actions/runs/47386152503"
+          },
+          "gitCommit": {
+            "shortHash": "0c93208",
+            "hash": "0c93208a26a29605c915b497fd28bab8a00923b7",
+            "subject": "Keep PC character preview visible while browsing the expanded cast",
+            "body": "Keep PC character preview visible while browsing the expanded cast\n",
+            "author": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796404896000
+            },
+            "committer": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796404896000
+            },
+            "branch": "feat/rusty-origin"
+          },
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+        "snapshotDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "browserName": "chromium",
+          "headless": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/browser-results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node tools/serve.cjs --host 127.0.0.1 --port 4173 --strictPort",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": false,
+      "timeout": 15000
+    }
+  },
+  "suites": [
+    {
+      "title": "game.spec.cjs",
+      "file": "game.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "boot, dialogue and world art load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3277,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T17:23:13.798Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-65c445762449da00b6f2",
+          "file": "game.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "walk through seven intact entrances and use interior services",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23713,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "highrock",
+                      "duration": 3490
+                    },
+                    {
+                      "title": "medicine",
+                      "duration": 3306
+                    },
+                    {
+                      "title": "nursery",
+                      "duration": 3217
+                    },
+                    {
+                      "title": "warriors",
+                      "duration": 2633
+                    },
+                    {
+                      "title": "apprentices",
+                      "duration": 3252
+                    },
+                    {
+                      "title": "elders",
+                      "duration": 2656
+                    },
+                    {
+                      "title": "entrance",
+                      "duration": 3162
+                    }
+                  ],
+                  "startTime": "2026-12-04T17:23:17.328Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-6a4dcb2538adc1578e77",
+          "file": "game.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "climb both painted rocks, jump and resume on the summit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16229,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "highrock",
+                      "duration": 7632
+                    },
+                    {
+                      "title": "forest-ridge",
+                      "duration": 6636
+                    }
+                  ],
+                  "startTime": "2026-12-04T17:23:41.057Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-1111179ac45ffeabaa95",
+          "file": "game.spec.cjs",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "workshop shows all cast, hero ages and eight animations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7084,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T17:23:57.298Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-6d75a252766ba3842eec",
+          "file": "game.spec.cjs",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "PC keyboard, mouse, map and window resize",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6622,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T17:24:04.391Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-61d79f9e34f058ebfbcb",
+          "file": "game.spec.cjs",
+          "line": 67,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "origin.spec.cjs",
+      "file": "origin.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Rusty opening, decisive two-hand combat, naming and independent jobs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32125,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T17:24:11.054Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "143576c6349b1ff82975-577f719cbd8a4e66e72b",
+          "file": "origin.spec.cjs",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "performance.spec.cjs",
+      "file": "performance.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "compare released and optimized PC frame costs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 35773,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "PERFORMANCE {\"baselineCommit\":\"60c84da9764da6ba119e5553626dac1060d5d575\",\"viewport\":{\"width\":1440,\"height\":900},\"samples\":90,\"variants\":[{\"variant\":\"baseline\",\"scenes\":[{\"frameIntervalMs\":{\"mean\":33.333707865168535,\"p50\":33.30000000000018,\"p95\":33.400000000000546},\"renderCpuMs\":{\"mean\":12.461797752809709,\"p50\":12.200000000011642,\"p95\":13.39999999999418},\"rasterCache\":{\"bytes\":67601812,\"limit\":134217728,\"entries\":216,\"hits\":13824,\"misses\":216,\"evictions\":0},\"name\":\"camp-walk\",\"observedFps\":29.999662925135677},{\"frameIntervalMs\":{\"mean\":28.275280898876403,\"p50\":33.29999999999927,\"p95\":33.400000000001455},\"renderCpuMs\":{\"mean\":16.924719101122484,\"p50\":16.70000000001164,\"p95\":18.10000000000582},\"rasterCache\":{\"bytes\":134156036,\"limit\":134217728,\"entries\":362,\"hits\":31954,\"misses\":397,\"evictions\":35},\"name\":\"forest-run\",\"observedFps\":35.36658056824955},{\"frameIntervalMs\":{\"mean\":33.33370786516855,\"p50\":33.30000000000109,\"p95\":50},\"renderCpuMs\":{\"mean\":22.508988764046123,\"p50\":21.900000000023283,\"p95\":25.5},\"rasterCache\":{\"bytes\":134003764,\"limit\":134217728,\"entries\":349,\"hits\":49505,\"misses\":451,\"evictions\":102},\"name\":\"camera-pan\",\"observedFps\":29.999662925135663}]},{\"variant\":\"optimized\",\"scenes\":[{\"frameIntervalMs\":{\"mean\":39.69887640449438,\"p50\":33.399999999999636,\"p95\":50.100000000000364},\"renderCpuMs\":{\"mean\":16.62921348314574,\"p50\":13.5,\"p95\":25.79999999998836},\"rasterCache\":{\"bytes\":127813824,\"limit\":134217728,\"entries\":404,\"hits\":13816,\"misses\":404,\"evictions\":0},\"name\":\"camp-walk\",\"observedFps\":25.189629797350847},{\"frameIntervalMs\":{\"mean\":29.587640449438215,\"p50\":33.29999999999927,\"p95\":33.400000000001455},\"renderCpuMs\":{\"mean\":17.615730337079828,\"p50\":16.70000000001164,\"p95\":22.39999999999418},\"rasterCache\":{\"bytes\":133811152,\"limit\":134217728,\"entries\":358,\"hits\":33538,\"misses\":590,\"evictions\":232},\"name\":\"forest-run\",\"observedFps\":33.797896175900945},{\"frameIntervalMs\":{\"mean\":32.39550561797751,\"p50\":33.30000000000109,\"p95\":33.400000000001455},\"renderCpuMs\":{\"mean\":19.046067415731383,\"p50\":19.800000000017462,\"p95\":24.20000000001164},\"rasterCache\":{\"bytes\":133590648,\"limit\":134217728,\"entries\":380,\"hits\":52786,\"misses\":662,\"evictions\":282},\"name\":\"camera-pan\",\"observedFps\":30.868479467258616}]}],\"frameIntervalReduction\":-0.07098308855726088}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T17:24:43.194Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0dc3173101014be3a586-5f0a410e50d3a25562b7",
+          "file": "performance.spec.cjs",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T17:23:13.252Z",
+    "duration": 125819.95,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
