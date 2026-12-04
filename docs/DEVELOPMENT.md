@@ -22,3 +22,11 @@ This is a noncommercial Warriors fan project, not an official game. Do not assum
 
 ## GitHub clone
 After repository publication, clone `MinhNNHE176776/Warriors`, run `npm ci`, then `npm run dev`. The main branch is the imported baseline; use feature branches/pull requests for later iterations. No branch protection, collaborator invitation, paid service or public publishing is enabled by this import.
+
+### Visual and browser regression gates
+
+`npm test` runs both the game VM assertions and real Canvas pixel integrity checks. `npm run test:visual` only runs the pixel gate; it is not browser testing. `npm run test:browser` launches Chromium via Playwright, exercises PC keyboard/mouse UI and window resize and saves screenshots/reports under test-results. The GitHub Actions browser job installs Chromium on the CI runner and publishes a seven-day browser-qa artifact. Physical-device performance and human game-feel testing are separate.
+
+On the managed Cloud host use the documented Sites preview workflow; do not improvise a browser/server route when its relay fails. The CI browser job is a normal repository test runner, independent of that Cloud preview. The local dev server honors --host/--port for the test runner.
+
+Art sources stay unchanged. `npm run prepare:characters` deterministically strips disconnected atlas-cell bleed into clean runtime PNGs. `npm run optimize:world` prepares WebP environment assets and fixed-scale material crops. Runtime character deformation uses a shared skin mesh, not independently clipped sprite pieces. The ground/map share a world layout and fixed-scale textures; don't enlarge an overview illustration to enlarge the playable world.

@@ -42,3 +42,11 @@ Original PNGs are retained at assets/environment-sources; runtime WebP versions 
 | ASSET-022 | Highrock stairs/summit and forest ridge/ramp | Textured Canvas surfaces sharing collision geometry | Movement/render checks passed; browser QA unverified |
 
 ASSET-013 and ASSET-016–020 updated in place for planted feet, calibrated atlas ground contact, enlarged physical interiors, canopy section views, elevation-aware rendering, map and routes. See camp-world-assets.md for dimensions and movement rules. No art bible budget or independent art/technical review is claimed.
+
+## Superseding asset integrity / expanded layout
+| ID | Asset | Format | Status |
+| --- | --- | --- | --- |
+| ASSET-023 | Intact mossy forest outcrop | RGBA original + runtime WebP | Integrated with path traced onto painted stairs |
+| ASSET-024 | Fixed-scale moss/earth/water materials | Packed source PNG + 3 runtime WebP textures | Integrated with shared world/map paths |
+
+ASSET-013, 016, 018–022 revised: full silhouettes, continuous skin mesh, whole-room interior view, 6400 × 5200 layout, native-scale materials and UV-aligned climb paths. Previous roof-hole/box-mesh statuses do not describe current rendering. All originals retained. QA evidence includes native renderer pixel checks plus browser CI, identified separately.

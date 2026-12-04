@@ -43,7 +43,7 @@ Mở `dist/index.html` bằng trình duyệt hiện đại hoặc phục vụ th
 - Nhấn “Tiếp tục” ở màn đầu để tải tiến trình localStorage trên trình duyệt hiện tại. Bản lưu cũ cùng key tiếp tục được hỗ trợ.
 
 ## Nội dung bản dựng lại
-Firepaw là nhân vật điều khiển trong chương truyện. Bluestar, Graypaw, Yellowfang và Sandstorm ở trong rừng; Tigerclaw thực hiện bài kiểm tra chiến đấu. Mỗi mô hình có tóc/lông, tai, màu mắt, biểu cảm, vằn, trang phục và tỷ lệ riêng. Xưởng nhân vật xem được cả 6 mô hình, riêng nhân vật chính có thêm bốn thời kỳ Rusty → Firepaw → Fireheart → Firestar. Chương truyện hiện tại vẫn theo Firepaw; các thời kỳ còn lại là xem trước hình ảnh/chuyển động. Có 8 trạng thái: idle, walk, run, jump, stalk, pounce, attack, hurt. Có phát/dừng, tua phase và đổi hướng. Bản hiện tại dùng hai atlas PNG vẽ lông mềm và rig cutout theo khớp; không phải mô hình 3D. Idle giữ nguyên silhouette vẽ, các trạng thái khác xoay từng phần. Các tư thế cực hạn có thể còn thấy đường ghép.
+Firepaw là nhân vật điều khiển trong chương truyện. Bluestar, Graypaw, Yellowfang và Sandstorm ở trong rừng; Tigerclaw thực hiện bài kiểm tra chiến đấu. Mỗi mô hình có tóc/lông, tai, màu mắt, biểu cảm, vằn và tỷ lệ riêng. Xưởng nhân vật xem được cả 6 mô hình, riêng nhân vật chính có thêm bốn thời kỳ Rusty → Firepaw → Fireheart → Firestar. Chương truyện hiện tại vẫn theo Firepaw; các thời kỳ còn lại là xem trước hình ảnh/chuyển động. Có 8 trạng thái: idle, walk, run, jump, stalk, pounce, attack, hurt. Có phát/dừng, tua phase và đổi hướng. Bản hiện tại giữ art lông mềm, không trang phục; atlas runtime được làm sạch phần lem từ ô bên cạnh. Animation dùng một lưới da liên tục theo khớp, thay cách cắt rời từng mảnh vốn gây mất thân và tay/đuôi rời. Đây vẫn là game Canvas 2,5D.
 
 Nhảy có độ cao thực, lấy đà và tiếp đất. Rình di chuyển chậm, còn chạy gần con mồi sẽ làm nó hoảng. Vồ nhận kết quả tại thời điểm chạm; các hành động không chồng lệnh. Tigerclaw có wind-up trước khi ra đòn, recoil khi người chơi trúng đòn và cú quét có thể tránh bằng nhảy đúng lúc. Trạng thái chơi đóng băng khi mở đối thoại/modal. Rừng chiếu xiên 2,5D, sắp xếp lớp và làm mờ cây chắn nhân vật.
 
@@ -74,6 +74,13 @@ Tới gần lối vào và nhấn E. Quân y chữa trị/nhận dược thảo;
 
 M mở bản đồ vẽ, bấm Xem để xem công trình hoặc Đi tới để nhân vật tự đi theo đường tránh vật cản. WASD huỷ dẫn đường. Không có dịch chuyển tức thời.
 
-R hoặc nút ◇ bật rig/va chạm trên cảnh. Trong xưởng nhân vật bấm Hiện rig để xem các khớp thực từ sampler; từng công trình có cửa sổ xem riêng, nút hiện rig và thanh tua gió/lá. Gốc cây, đá và bóng đứng yên; tán lá, địa y và chi tiết cây cỏ chuyển động theo lớp. Gameplay đóng băng khi mở cửa sổ, chỉ bản xem công trình chạy theo đồng hồ UI riêng.
+R hoặc nút ◇ bật rig/va chạm trên cảnh. Trong xưởng nhân vật bấm Hiện rig để xem các khớp thực từ sampler; từng công trình có cửa sổ xem riêng, nút hiện rig và thanh tua gió/lá. Công trình giữ nguyên silhouette và tỷ lệ nguồn. Cây chuyển động rất nhẹ quanh gốc; không khoét mái hoặc ghép texture đá lên khối hộp. Gameplay đóng băng khi mở cửa sổ, chỉ bản xem công trình chạy theo đồng hồ UI riêng.
 
 Rig/môi trường nằm tại `dist/world-art.js`, ảnh WebP trong dist/assets; PNG nguồn được giữ tại assets/environment-sources. `node tools/export-camp.cjs` xuất bảng công trình/map rig; `node tools/export-scene.cjs` xuất cảnh toàn trại. Báo cáo và giới hạn kiểm tra: production/qa/camp-world-2026-12-04.md.
+
+
+## Map rộng và QA hồi quy
+
+Map hiện là 6.400 × 5.200; công trình tách nhau theo cả chiều cao khi chiếu lên màn hình. Đi bộ qua cửa vào cảnh nội thất, di chuyển ở cùng tọa độ và đi xuống để ra; E dùng dịch vụ. Bậc đá trên Mỏm Đá Cao và sườn đá mới khớp với artwork nguyên vẹn. M có nút dẫn đường lên hai đỉnh. Bản lưu layout cũ giữ chương truyện, đồ và kho chung, đưa nhân vật về trại an toàn.
+
+`npm test` chạy 417 kiểm tra logic và kiểm tra pixel renderer: 360 pha nhân vật, 8 silhouette công trình, 8 ca đến gần, 28 cặp không chồng hình. `npm run test:browser` là bộ Chromium PC riêng; GitHub CI lưu ảnh UI và báo cáo, không đồng nhất với artwork xuất bằng Canvas. Xem `production/qa/smoke-2026-12-04-map-repair.md` cho kết quả và giới hạn thực tế.

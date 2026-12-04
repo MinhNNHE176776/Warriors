@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "kind": "runtime Canvas pixel tests; not a browser playtest",
+  "counts": {
+    "poses": 360,
+    "exteriors": 8,
+    "proximity": 8,
+    "layoutPairs": 28
+  },
+  "worstConnectedFraction": 0.9848245336705659,
+  "worstPose": "Firepaw/attack/0.5",
+  "elapsedMs": 5626
+}
