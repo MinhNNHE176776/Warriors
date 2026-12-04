@@ -64,3 +64,29 @@ The preceding mesh-box/roof-hole revision caused visible regressions and is supe
 Generation prompts are preserved in the chat; deterministic extraction/cleanup is in `tools/prepare-environment.cjs` and `tools/prepare-character-atlases.cjs`. Rebuild via `npm run optimize:world` and `npm run prepare:characters`. Art direction remains the brief's soft-painted woodland/fur label. No art-director/technical-artist review or new art-bible budget is claimed.
 
 Visual QA now includes real pixel checks and a Chromium CI suite, not only logic and artwork exports. See production/qa/smoke-2026-12-04-map-repair.md and the linked CI run for final results.
+
+
+## Lamp Keeper screenshot direction — 2026-12-04 (solo)
+
+> Art direction: design/game-brief.md (Label) — no art bible. User's supplied forest screenshot extends the painted-character direction. Palette and dimensions below are session proposals, not an independently reviewed art bible.
+> art-director and technical-artist skipped — solo; no independent technical review.
+
+ASSET-017 revised: original generated `glade-flora.png`, 1536 × 1024 RGBA, 3 × 2 grid. Oak, birch, oat grass, flowering shrub, fern meadow and medicinal marigold. Fine painted leaf clusters, emerald/teal shadows, sage highlights; bottom contacts measured per tile. Background removed using imagegen, verified alpha zero in empty corners. Runtime `forest-flora.webp` preserves alpha. Existing tree root/collision positions retained.
+
+ASSET-024 revised: original `glade-ground-materials.png`, 1774 × 887, two square materials exported to 512 × 512 WebP. Cool moss meadow and muted khaki/gray earth replace orange paths. Clearings use irregular feathered outlines; shared terrain/map topology stays intact.
+
+### ASSET-025 — Layered meadow and woodland atmosphere
+
+| Field | Value |
+| --- | --- |
+| Category | Environment / VFX |
+| Format | Canvas sprites, gradients and deterministic placement |
+| Runtime | world-art.js; no extra network dependency |
+| Ground scale | grass 45–88 world px high, shrub 42–82; visibility culling |
+| Brief anchor | Painted fur and natural forest; reference adds lush grass, deep green shade, soft gold light |
+
+Visual: grass/fern/shrub cards sort by world ground Y with actors and trees. Wind shear and proximity transparency preserve readability; doors, rivers and climb surfaces excluded. Soft radial elongated sunlight replaces hard beam polygons. Cool vignette, faint low mist and world-anchored fireflies provide depth. No solid grass collision; no change to save format or physics.
+
+Generation prompt: original 3 × 2 isolated woodland sprite atlas, fine painterly pixel-brush leaves, emerald/sage, mossy teal shadows, yellow-green upper-left highlights; oak, birch, oat grass, flowering shrub, fern meadow, medicinal flowers. Transparent alpha, no frames, text, buildings or character. Ground: two seamless top-down square swatches, fine emerald moss and muted gray/khaki woodland soil, uniform lighting, no orange sand, no large objects.
+
+Status: integrated; PC browser regression and visual evidence recorded separately in the release QA report. This is new generated art inspired by the supplied screenshot; no Lamp Keeper game files were imported.

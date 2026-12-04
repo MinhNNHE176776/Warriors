@@ -21,12 +21,12 @@ const api={structures,width:WIDTH,height:HEIGHT,revision:2,debug:false,
  setAssets(g,c,f,i,o,m,e,w){assets={ground:g,camp:c,flora:f,interiors:i,outcrop:o,moss:m,earth:e,water:w};for(const k of Object.keys(files))loaded[k]=!!assets[k]},
  find:id=>structures.find(s=>s.id===id)};
 if(typeof Image!=='undefined')for(const [key,file]of Object.entries(files)){
- const im=new Image();assets[key]=im;im.onload=()=>{loaded[key]=true;notify()};im.onerror=()=>{failed[key]=true;notify()};im.src='assets/'+file+'?v=world2';
+ const im=new Image();assets[key]=im;im.onload=()=>{loaded[key]=true;notify()};im.onerror=()=>{failed[key]=true;notify()};im.src='assets/'+file+'?v=glade3';
 }
 function notify(){if(window.dispatchEvent&&typeof Event!=='undefined')window.dispatchEvent(new Event('world-art-ready'))}
 function oval(ctx,x,y,rx,ry,fill){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()}
 // Content crops, not arbitrary pieces. Every exterior is drawn intact at native aspect.
-const bounds={camp:[[8,21,434,420],[7,59,433,410],[10,83,429,402],[6,70,431,403],[8,31,436,393],[7,87,433,397],[8,206,430,379],[8,25,429,395]],flora:[[9,7,508,501],[57,8,451,502],[12,95,506,498],[10,42,510,480],[22,18,489,490],[27,94,488,462]],outcrop:[[13,106,1436,903]]};
+const bounds={camp:[[8,21,434,420],[7,59,433,410],[10,83,429,402],[6,70,431,403],[8,31,436,393],[7,87,433,397],[8,206,430,379],[8,25,429,395]],flora:[[16,13,494,494],[68,14,428,494],[16,89,489,495],[28,102,481,438],[8,51,499,448],[69,97,460,436]],outcrop:[[13,106,1436,903]]};
 api.anchors=bounds;
 function tile(ctx,key,index,cols,rows,x,y,w,h){
  const im=assets[key];if(!loaded[key]||!im)return;
@@ -43,7 +43,7 @@ const patternCache=new WeakMap();
 function materials(ctx){if(patternCache.has(ctx))return patternCache.get(ctx);const m={moss:loaded.moss?ctx.createPattern(assets.moss,'repeat'):'#6a7c42',earth:loaded.earth?ctx.createPattern(assets.earth,'repeat'):'#baa06c',water:loaded.water?ctx.createPattern(assets.water,'repeat'):'#87a99e'};if(loaded.moss&&loaded.earth)patternCache.set(ctx,m);return m}
 function riverX(y){return 700+Math.sin(y*.0012)*100}
 function groundPlan(ctx,time=0){
- const mat=materials(ctx);const clearing=(x,y,rx,ry)=>{ctx.fillStyle=mat.earth;for(let i=8;i>=0;i--){ctx.globalAlpha=i===0?1:.12;ctx.beginPath();ctx.ellipse(x,y,rx+i*7,ry+i*7,0,0,7);ctx.fill()}ctx.globalAlpha=1};ctx.fillStyle=mat.moss;ctx.fillRect(0,0,WIDTH,HEIGHT);
+ const mat=materials(ctx);const clearing=(x,y,rx,ry)=>{ctx.fillStyle=mat.earth;for(let i=6;i>=0;i--){ctx.globalAlpha=i===0?.78:.09;ctx.beginPath();for(let j=0;j<=64;j++){const a=j/64*Math.PI*2,r=1+Math.sin(a*5+x*.01)*.055+Math.cos(a*7+y*.01)*.035,px=x+Math.cos(a)*(rx+i*12)*r,py=y+Math.sin(a)*(ry+i*12)*r;j?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();ctx.fill()}ctx.globalAlpha=1};ctx.fillStyle=mat.moss;ctx.fillRect(0,0,WIDTH,HEIGHT);
  const road=(x,y,tx,ty,width)=>{
   ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+(tx-x)*.35,y+(ty-y)*.1,x+(tx-x)*.7,ty,tx,ty);
   ctx.lineCap='round';for(const [extra,alpha]of [[90,.06],[70,.1],[50,.15],[30,.25],[15,.5]]){ctx.globalAlpha=alpha;ctx.strokeStyle=mat.earth;ctx.lineWidth=width+extra;ctx.stroke()}ctx.globalAlpha=1;ctx.strokeStyle=mat.earth;ctx.lineWidth=width;ctx.stroke();
@@ -53,7 +53,7 @@ function groundPlan(ctx,time=0){
  road(4700,4680,5350,3600,140);road(4100,2230,5250,1150,120);road(1245,2680,1070,3860,105);
  clearing(2800,3000,480,420);
  ctx.beginPath();for(let y=0;y<=HEIGHT;y+=80){const x=riverX(y);y?ctx.lineTo(x,y):ctx.moveTo(x,y)}
- for(const [width,color]of [[240,'#536c3c55'],[205,'#726e49'],[170,'#416d66'],[132,mat.water]]){ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()}
+ for(const [width,color]of [[240,'#536c3c55'],[205,'#726e49'],[170,'#416d66'],[132,'#719f8b']]){ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()}
  for(let i=0;i<100;i++){const y=i*53+15,x=riverX(y)+(i%2?1:-1)*(92+(i%5)*5);oval(ctx,x,y,10+i%11,7+i%7,i%3?'#8c9871':'#c2bb8c')}
  ctx.strokeStyle='#e4ebc788';ctx.lineWidth=2;for(let i=0;i<45;i++){const y=(i*119+time*16)%HEIGHT,x=riverX(y);ctx.beginPath();ctx.moveTo(x-22,y);ctx.quadraticCurveTo(x,y-6,x+23,y);ctx.stroke()}
 }
@@ -71,6 +71,39 @@ api.tree=function(ctx,t,view,time,actors=[]){
 api.fern=function(ctx,x,y,scale,view,time,flowers=false){
  if(!loaded.flora)return;const p=view.screen(x,y,api.heightAt(x,y));if(p.x<-100||p.x>view.W+100||p.y<0||p.y>view.H+100)return;
  ctx.save();ctx.translate(p.x,p.y);ctx.scale(view.zoom*scale,view.zoom*scale);ctx.rotate(Math.sin(time*.8+x)*.018);tile(ctx,'flora',flowers?5:2,3,2,-35,-58,70,58);ctx.restore();
+};
+// Deterministic decorative meadow; no collision or save data is attached to grass.
+const noise=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+const trails=structures.filter(s=>s.id!=='prey').map(s=>[2800,3000,s.entry.x,s.entry.y,155]);
+trails.push([4700,4680,5350,3600,140],[4100,2230,5250,1150,120],[1245,2680,1070,3860,105]);
+function segmentDistance(x,y,a,b,c,d){const dx=c-a,dy=d-b,k=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a-dx*k,(y-b-dy*k)*.62)}
+function meadowAt(x,y){
+ if(Math.abs(x-riverX(y))<140||api.surfaceAt(x,y)||structures.some(s=>Math.abs(x-s.x)<s.w*.57&&y>s.y-390&&y<s.y+105))return 0;
+ for(const [a,b,c,d,w]of trails){let px=a,py=b;for(let k=1;k<=8;k++){const t=k/8,u=1-t,nx=u*u*u*a+3*u*u*t*(a+(c-a)*.35)+3*u*t*t*(a+(c-a)*.7)+t*t*t*c,ny=u*u*u*b+3*u*u*t*(b+(d-b)*.1)+3*u*t*t*d+t*t*t*d;if(segmentDistance(x,y,px,py,nx,ny)<w*.52)return 0;px=nx;py=ny}}
+ return Math.hypot(x-2800,(y-3000)*.8)<390?.35:1;
+}
+let meadow;
+api.meadow=function(view){
+ if(!meadow){meadow=[];for(let y=100;y<HEIGHT-80;y+=58)for(let x=100;x<WIDTH-80;x+=62){const n=x+y*13,px=x+noise(n)*51,py=y+noise(n+1)*45,d=meadowAt(px,py);if(noise(n+2)<d*.92)meadow.push({x:px,y:py,s:.58+noise(n+3)*.55,t:noise(n+4)<.15?3:noise(n+5)<.5?4:2})}}
+ return meadow.filter(t=>{const p=view.screen(t.x,t.y);return p.x>-130&&p.x<view.W+130&&p.y>0&&p.y<view.H+110});
+};
+api.grass=function(ctx,t,view,time,actors=[]){
+ if(!loaded.flora)return;const p=view.screen(t.x,t.y),b=bounds.flora[t.t],h=(t.t===3?73:78)*t.s,w=h*(b[2]-b[0]+1)/(b[3]-b[1]+1),z=view.zoom;
+ const near=actors.some(a=>Math.hypot(a.x-t.x,(a.y-t.y)*.62)<65);
+ ctx.save();ctx.translate(p.x,p.y);ctx.scale(z,z);ctx.globalAlpha=near?.42:.94;ctx.transform(1,0,Math.sin(time*.85+t.x*.02)*.035,1,0,0);for(let j=0;j<9;j++){const bx=(noise(t.x+j*7)-.5)*w*1.35,by=noise(t.y+j)*8;ctx.strokeStyle=j%3?'#7e965699':'#bdc57b88';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx+3,by-7,bx+(j%2?5:-3),by-11-noise(j+t.x)*10);ctx.stroke()}tile(ctx,'flora',t.t,3,2,-w/2,-h,w,h);ctx.restore();
+};
+api.atmosphere=function(ctx,view,time,indoors=false){
+ const {W,H}=view;ctx.save();
+ // Feathered ellipses remove the old hard-edged screen-space beam polygons.
+ if(!indoors){
+ ctx.globalCompositeOperation='multiply';let shade=ctx.createRadialGradient(W*.52,H*.38,W*.15,W*.5,H*.5,W*.72);shade.addColorStop(0,'#ffffff');shade.addColorStop(.65,'#d5e2d7');shade.addColorStop(1,'#667f78');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+ ctx.globalCompositeOperation='screen';
+ for(let i=0;i<7;i++){const p=view.screen(i<2?[2800,1200][i]:1500+(i-2)*830,i<2?[2550,2800][i]:1350+i%2*690);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(.38);ctx.scale(1,3.6);const g=ctx.createRadialGradient(0,0,0,0,0,150*view.zoom);g.addColorStop(0,'#f8dd8145');g.addColorStop(.45,'#e5d88824');g.addColorStop(1,'#d4dc9b00');ctx.fillStyle=g;ctx.fillRect(-160*view.zoom,-160*view.zoom,320*view.zoom,320*view.zoom);ctx.restore()}
+ // Low, very transparent moving mist stays behind HUD and does not hide doors.
+ for(let i=0;i<3;i++){const x=W*(.2+i*.34)+Math.sin(time*.035+i)*40,y=H*(.45+i*.2);ctx.save();ctx.translate(x,y);ctx.scale(3.5,1);const g=ctx.createRadialGradient(0,0,0,0,0,105);g.addColorStop(0,'#c8dfcd09');g.addColorStop(1,'#c8dfcd00');ctx.fillStyle=g;ctx.fillRect(-110,-110,220,220);ctx.restore()}
+ for(let i=0;i<70;i++){const x=300+noise(i+90)*(WIDTH-600),y=200+noise(i+190)*(HEIGHT-400),p=view.screen(x+Math.sin(time*.3+i)*19,y+Math.cos(time*.22+i)*18,15+noise(i+300)*70);if(p.x<0||p.x>W||p.y<0||p.y>H)continue;const a=.35+.3*Math.sin(time*1.3+i),g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,12);g.addColorStop(0,`rgba(255,239,148,${a})`);g.addColorStop(.2,`rgba(255,236,137,${a*.5})`);g.addColorStop(1,'#dbe99000');ctx.fillStyle=g;ctx.fillRect(p.x-12,p.y-12,24,24)}
+ }
+ ctx.restore();
 };
 function corridor(s,x,y,pad=0){return Math.abs(x-s.doorX)<s.door/2-pad&&y>s.y-(s.id==='entrance'?360:160)&&y<s.y+90}
 api.inside=function(x,y){return structures.find(s=>s.door&&y<s.y-30&&((x-s.room.x)/(s.room.rx-18))**2+((y-s.room.y)/(s.room.ry-18))**2<1)||null};

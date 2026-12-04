@@ -50,3 +50,12 @@ ASSET-013 and ASSET-016–020 updated in place for planted feet, calibrated atla
 | ASSET-024 | Fixed-scale moss/earth/water materials | Packed source PNG + 3 runtime WebP textures | Integrated with shared world/map paths |
 
 ASSET-013, 016, 018–022 revised: full silhouettes, continuous skin mesh, whole-room interior view, 6400 × 5200 layout, native-scale materials and UV-aligned climb paths. Previous roof-hole/box-mesh statuses do not describe current rendering. All originals retained. QA evidence includes native renderer pixel checks plus browser CI, identified separately.
+
+
+## Lush forest reference revision (2026-12-04)
+
+ASSET-017 and ASSET-024 revised with new original glade atlas/materials (same runtime filenames, sources retained). No copied reference assets.
+
+| ID | Asset | Format | Status |
+| --- | --- | --- | --- |
+| ASSET-025 | Layered meadow, soft sunlight, low mist and fireflies | Canvas, using ASSET-017 sprites | Integrated; see camp-world-assets.md and release QA |
