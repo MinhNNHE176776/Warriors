@@ -22,3 +22,15 @@ Source: design/assets/specs/anthro-cast-assets.md
 | ASSET-012 | Five supporting character atlas | RGBA PNG, 2172 × 724 | Integrated |
 | ASSET-013 | Painted articulated renderer | Canvas2D image cutouts | Integrated — browser QA pending |
 | ASSET-014 | Four-life-stage workshop selector | HTML / Canvas | Integrated — browser QA pending |
+
+## ThunderClan camp and painterly world
+| ID | Asset | Runtime format | Status |
+| --- | --- | --- | --- |
+| ASSET-015 | Painted ground/paths/stream | forest-ground.webp | Integrated |
+| ASSET-016 | Eight nature-made camp structures | camp-structures.webp, 4 × 2 atlas | Integrated |
+| ASSET-017 | Oak/birch/fern/lichen/reeds/flowers | forest-flora.webp, 3 × 2 atlas | Integrated |
+| ASSET-018 | Structure/environment rig and collision registry | world-art.js | Integrated |
+| ASSET-019 | Real sampled character joint inspector | painted-art.js + workshop | Integrated |
+| ASSET-020 | Painted map, camp actions, A* routes | game.js + world-art.js | Integrated |
+
+Original PNGs are retained at assets/environment-sources; runtime WebP versions preserve alpha and dimensions. Solo author inspection and automated checks completed; browser UI verification is separate and is not implied by these statuses.

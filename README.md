@@ -35,3 +35,15 @@ Bộ 75 skill Game Studios + 3 alias nằm tại `.claude/skills`, expose qua `.
 Các lệnh `node tools/export-art.cjs`, `node tools/export-scene.cjs` và `node tools/export-motion.cjs` xuất rig/world thực bằng `@napi-rs/canvas` (có trong môi trường tạo bản này); motion còn dùng `ffmpeg`. Những công cụ này chỉ dành cho tác giả, không phải dependency runtime của game. Output ở `production/qa/evidence`. Artwork/GIF xuất trực tiếp từ renderer không phải ảnh chụp UI trình duyệt. Báo cáo giới hạn xác minh tại `production/qa/rebuild-2026-12-04.md`.
 
 Artwork 4 thời kỳ: `production/qa/evidence/fire-evolution-board.png`. Atlas nguồn giữ nguyên; `painted-art.js` clip runtime, không sửa PNG nguồn.
+
+## Trại ThunderClan & bản đồ mới
+
+Nền rừng, cây và công trình hiện dùng nét vẽ mềm cùng hướng với nhân vật, gồm 8 cụm: Mỏm Đá Cao (kèm hang thủ lĩnh), quân y, nhà trẻ, ổ chiến binh, ổ tập sự, ổ trưởng lão, kho mồi và cổng kim tước. Lấy cảm hứng từ trại trong khu rừng cũ; bố cục được điều chỉnh cho gameplay. Nguồn mô tả chính thức: https://warriorcats.com/content/article/the-forest-map-thunderclan .
+
+Tới gần lối vào và nhấn E. Quân y chữa trị/nhận dược thảo; ổ tập sự hồi sức; chiến binh dạy thế thủ; nhà trẻ/trưởng lão có công việc chăm ổ; kho mồi nhận con mồi và cung cấp phần ăn; Mỏm Đá Cao có buổi tập hợp bộ tộc. Kho chung và lượt thưởng một lần được lưu cùng tiến trình cũ.
+
+M mở bản đồ vẽ, bấm Xem để xem công trình hoặc Đi tới để nhân vật tự đi theo đường tránh vật cản. WASD huỷ dẫn đường. Không có dịch chuyển tức thời.
+
+R hoặc nút ◇ bật rig/va chạm trên cảnh. Trong xưởng nhân vật bấm Hiện rig để xem các khớp thực từ sampler; từng công trình có cửa sổ xem riêng, nút hiện rig và thanh tua gió/lá. Gốc cây, đá và bóng đứng yên; tán lá, địa y và chi tiết cây cỏ chuyển động theo lớp. Gameplay đóng băng khi mở cửa sổ, chỉ bản xem công trình chạy theo đồng hồ UI riêng.
+
+Rig/môi trường nằm tại `dist/world-art.js`, ảnh WebP trong dist/assets; PNG nguồn được giữ tại assets/environment-sources. `node tools/export-camp.cjs` xuất bảng công trình/map rig; `node tools/export-scene.cjs` xuất cảnh toàn trại. Báo cáo và giới hạn kiểm tra: production/qa/camp-world-2026-12-04.md.

@@ -38,3 +38,12 @@ Bản Canvas đang phát hành được dựng bằng Sites và hướng dẫn C
 - **Implementation**: new `painted-art.js` runtime segments the atlases into articulated parts; four hero forms selectable in the workshop, all eight motion states supported; story remains the Firepaw chapter. No automatic aging/four-campaign claim.
 - **sites:sites**: same owner-private Site, push exact updated source, package and deploy as next version.
 - Actual Canvas artwork exports were inspected. Node tests cover all painted models and four hero stages. Browser verification limitations remain as previously recorded; exports are not screenshots or a human playtest.
+
+## 2026-12-04 — camp structures, rigs and matching environment art
+- **skill-router**: read workspace routing and choose asset-spec for the existing level/visual request; no new project or unrelated skill applied.
+- **Game Studios asset-spec (solo)**: use the minimal brief anchor and user's requested scope to produce `design/levels/thunderclan-camp.md`, `design/assets/specs/camp-world-assets.md` and ASSET-015–020. art-director/technical-artist were not spawned or claimed as reviewers.
+- **image_gen**: generated painted ground, eight-structure atlas and six-item flora atlas using existing runtime painted artwork as style reference. A further flora transparency cleanup was generated; PNG alpha was checked before integration. Originals retained. Runtime assets were converted to WebP with alpha retained for delivery.
+- **sites:sites**: keep the existing owner-private Site and source identity, push the exact source and deploy the matching archive.
+- **Cloud runtime**: inspect the current environment and available preview infrastructure. Earlier managed preview relay failure remains unresolved; no forbidden file:// browser workaround is attempted.
+- Concrete implementation: 8 physical structures / 9 named places including the leader cave, interactive recovery/stocks/training/care, saved camp state, collision-aware walking routes, per-layer wind/canopy/lichen motion, fixed ground shadows, water glints, sampled character joints and map/structure footprint overlays.
+- Evidence: expanded story VM suite, actual Node Canvas exports (camp overview, eight-structure board and map/world rig). These are artwork exports, not browser screenshots; no human playtest or full smoke-check PASS claimed.
