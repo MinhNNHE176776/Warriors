@@ -1,0 +1,405 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+      "/home/runner/work/Warriors/Warriors/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/runner/work/Warriors/Warriors/playwright.config.cjs",
+    "rootDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/MinhNNHE176776/Warriors/commit/d2bfa4657588bb29b3866c3cda3ee753bd81a477",
+        "commitHash": "d2bfa4657588bb29b3866c3cda3ee753bd81a477",
+        "buildHref": "https://github.com/MinhNNHE176776/Warriors/actions/runs/47334336604"
+      },
+      "gitCommit": {
+        "shortHash": "d2bfa46",
+        "hash": "d2bfa4657588bb29b3866c3cda3ee753bd81a477",
+        "subject": "Cache meadow sprites and batch small grass strokes",
+        "body": "Cache meadow sprites and batch small grass strokes\n",
+        "author": {
+          "name": "Codex",
+          "email": "codex@openai.com",
+          "time": 1796387215000
+        },
+        "committer": {
+          "name": "Codex",
+          "email": "codex@openai.com",
+          "time": 1796387215000
+        },
+        "branch": "art/enchanted-forest"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/Warriors/Warriors/test-results/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/MinhNNHE176776/Warriors/commit/d2bfa4657588bb29b3866c3cda3ee753bd81a477",
+            "commitHash": "d2bfa4657588bb29b3866c3cda3ee753bd81a477",
+            "buildHref": "https://github.com/MinhNNHE176776/Warriors/actions/runs/47334336604"
+          },
+          "gitCommit": {
+            "shortHash": "d2bfa46",
+            "hash": "d2bfa4657588bb29b3866c3cda3ee753bd81a477",
+            "subject": "Cache meadow sprites and batch small grass strokes",
+            "body": "Cache meadow sprites and batch small grass strokes\n",
+            "author": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796387215000
+            },
+            "committer": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796387215000
+            },
+            "branch": "art/enchanted-forest"
+          },
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/Warriors/Warriors/test-results/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/MinhNNHE176776/Warriors/commit/d2bfa4657588bb29b3866c3cda3ee753bd81a477",
+            "commitHash": "d2bfa4657588bb29b3866c3cda3ee753bd81a477",
+            "buildHref": "https://github.com/MinhNNHE176776/Warriors/actions/runs/47334336604"
+          },
+          "gitCommit": {
+            "shortHash": "d2bfa46",
+            "hash": "d2bfa4657588bb29b3866c3cda3ee753bd81a477",
+            "subject": "Cache meadow sprites and batch small grass strokes",
+            "body": "Cache meadow sprites and batch small grass strokes\n",
+            "author": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796387215000
+            },
+            "committer": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796387215000
+            },
+            "branch": "art/enchanted-forest"
+          },
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+        "snapshotDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "browserName": "chromium",
+          "headless": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/browser-results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node tools/serve.cjs --host 127.0.0.1 --port 4173 --strictPort",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": false,
+      "timeout": 15000
+    }
+  },
+  "suites": [
+    {
+      "title": "game.spec.cjs",
+      "file": "game.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "boot, dialogue and world art load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:28:31.034Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-65c445762449da00b6f2",
+          "file": "game.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "walk through seven intact entrances and use interior services",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 43782,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "highrock",
+                      "duration": 6537
+                    },
+                    {
+                      "title": "medicine",
+                      "duration": 6168
+                    },
+                    {
+                      "title": "nursery",
+                      "duration": 6113
+                    },
+                    {
+                      "title": "warriors",
+                      "duration": 5109
+                    },
+                    {
+                      "title": "apprentices",
+                      "duration": 5184
+                    },
+                    {
+                      "title": "elders",
+                      "duration": 6109
+                    },
+                    {
+                      "title": "entrance",
+                      "duration": 6109
+                    }
+                  ],
+                  "startTime": "2026-12-04T12:28:37.173Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-6a4dcb2538adc1578e77",
+          "file": "game.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "climb both painted rocks, jump and resume on the summit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28524,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "highrock",
+                      "duration": 14058
+                    },
+                    {
+                      "title": "forest-ridge",
+                      "duration": 12095
+                    }
+                  ],
+                  "startTime": "2026-12-04T12:29:20.975Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-1111179ac45ffeabaa95",
+          "file": "game.spec.cjs",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "workshop shows all cast, hero ages and eight animations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 27506,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:49.518Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-6d75a252766ba3842eec",
+          "file": "game.spec.cjs",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "PC keyboard, mouse, map and window resize",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12559,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:17.047Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-61d79f9e34f058ebfbcb",
+          "file": "game.spec.cjs",
+          "line": 59,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T12:28:30.437Z",
+    "duration": 119272.49200000001,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
