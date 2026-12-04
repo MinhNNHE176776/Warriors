@@ -59,7 +59,7 @@ test('workshop shows all cast, hero ages and eight animations',async({page},info
  for(const [name,state,phase] of [['Firepaw','attack',270],['Firepaw','attack',610],['Longtail','run',150],['Spottedleaf','attack',500]]){
   await page.locator('[data-character="'+name+'"]').click();if(name==='Firepaw')await page.locator('[data-life-stage="1"]').click();
   await page.locator('[data-animation="'+state+'"]').click();await page.locator('#galleryScrub').fill(String(phase));await page.locator('#galleryScrub').dispatchEvent('input');
-  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await snap(page,info,'rig-'+name+'-'+state+'-'+phase);
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const box=await page.locator('#rigCanvas').boundingBox();expect(box.y,'Selected cat remains fully visible while cast list scrolls').toBeGreaterThanOrEqual(0);expect(box.y+box.height).toBeLessThanOrEqual(900);await snap(page,info,'rig-'+name+'-'+state+'-'+phase);
  }
  await snap(page,info,'character-workshop');await page.locator('#closemodal').click();expect(await page.evaluate(()=>paused)).toBe(false);
 });
