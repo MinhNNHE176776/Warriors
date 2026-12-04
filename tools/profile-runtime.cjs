@@ -15,9 +15,9 @@ for(const [name,setup]of [
  ['camp-idle','moving=false;cam={x:2800,y:2375}'],
  ['camp-walk','moving=true;cam={x:2800,y:2375}'],
  ['forest-run','player.x=5000;player.y=3200;moving=true;running=true;cam={x:5000,y:3075}']]){
- vm.runInContext(setup,env);const coldStart=performance.now();vm.runInContext('render()',env);const firstFrameMs=performance.now()-coldStart;for(let i=0;i<90;i++)vm.runInContext('gameTime+=.016;clock+=.016;render()',env);
+ vm.runInContext(setup,env);const coldStart=performance.now();vm.runInContext('render();c.getImageData(0,0,1,1)',env);const firstFrameMs=performance.now()-coldStart;for(let i=0;i<90;i++)vm.runInContext('gameTime+=.016;clock+=.016;render();c.getImageData(0,0,1,1)',env);
  for(const k of Object.keys(totals)){totals[k]=0;calls[k]=0}const samples=[];
- for(let i=0;i<30;i++){const t=performance.now();vm.runInContext('gameTime+=.016;clock+=.016;render()',env);samples.push(performance.now()-t)}
+ for(let i=0;i<30;i++){const t=performance.now();vm.runInContext('gameTime+=.016;clock+=.016;render();c.getImageData(0,0,1,1)',env);samples.push(performance.now()-t)}
  samples.sort((a,b)=>a-b);result.scenes.push({name,firstFrameMs,cache:env.WarriorRasterCache?.stats()||null,meanMs:samples.reduce((a,b)=>a+b,0)/samples.length,p50Ms:samples[15],p95Ms:samples[28],perFrameMs:Object.fromEntries(Object.entries(totals).map(([k,v])=>[k,v/30])),callsPerFrame:Object.fromEntries(Object.entries(calls).map(([k,v])=>[k,v/30]))});
 }
 const output=process.argv[2];if(output)fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

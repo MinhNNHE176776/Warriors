@@ -4,7 +4,7 @@ test('compare released and optimized PC frame costs',async({browser},info)=>{
  test.setTimeout(180000);const results={baselineCommit:'9d77966fc4631ebc5f50c2c114212b220a9c6d93',viewport:{width:1440,height:900},samples:90,variants:[]};
  for(const variant of ['baseline','optimized']){
   const context=await browser.newContext({viewport:results.viewport,deviceScaleFactor:1}),page=await context.newPage();
-  if(variant==='baseline')for(const file of ['game.js','world-art.js','painted-art.js'])await page.route('**/'+file+'?*',route=>route.fulfill({path:path.resolve(__dirname,'../perf/baseline',file),contentType:'text/javascript'}));
+  if(variant==='baseline')for(const file of ['game.js','world-art.js','painted-art.js','style.css'])await page.route('**/'+file+'?*',route=>route.fulfill({path:path.resolve(__dirname,'../perf/baseline',file),contentType:file.endsWith('.css')?'text/css':'text/javascript'}));
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:4173/');await expect(page.locator('#start')).toBeEnabled();await page.locator('#start').click();
   const scenes=[];

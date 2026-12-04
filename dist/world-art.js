@@ -17,9 +17,10 @@ const files={camp:'camp-structures.webp',flora:'forest-flora.webp',interiors:'de
 let assets={},loaded={},failed={};
 // Shared bounded raster LRU. Rebuildable visual data never enters game saves.
 const raster=window.WarriorRasterCache={limit:128*1024*1024,bytes:0,hits:0,misses:0,evictions:0,entries:new Map(),
+ dispose(cv){if(typeof cv.close==='function')cv.close();else{cv.width=1;cv.height=1}},
  canvas(ctx,w,h){if(typeof OffscreenCanvas!=='undefined')return new OffscreenCanvas(w,h);if(ctx.canvas?.constructor?.name==='CanvasElement')return new ctx.canvas.constructor(w,h);if(typeof document!=='undefined'&&document.createElement){const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}return null},
- get(key,build){let v=this.entries.get(key);if(v){this.hits++;this.entries.delete(key);this.entries.set(key,v);return v.canvas}this.misses++;const surface=build();if(!surface)return null;const cv=typeof surface.transferToImageBitmap==='function'?surface.transferToImageBitmap():surface;const bytes=cv.width*cv.height*4;if(bytes>this.limit)return cv;while(this.bytes+bytes>this.limit&&this.entries.size){const [k,v]=this.entries.entries().next().value;this.entries.delete(k);v.canvas.close?.();this.bytes-=v.bytes;this.evictions++}this.entries.set(key,{canvas:cv,bytes});this.bytes+=bytes;return cv},
- clear(){for(const v of this.entries.values())v.canvas.close?.();this.entries.clear();this.bytes=0},stats(){return{bytes:this.bytes,limit:this.limit,entries:this.entries.size,hits:this.hits,misses:this.misses,evictions:this.evictions}}};
+ get(key,build){let v=this.entries.get(key);if(v){this.hits++;this.entries.delete(key);this.entries.set(key,v);return v.canvas}this.misses++;const surface=build();if(!surface)return null;const cv=typeof surface.transferToImageBitmap==='function'?surface.transferToImageBitmap():surface;const bytes=cv.width*cv.height*4;if(bytes>this.limit)return cv;while(this.bytes+bytes>this.limit&&this.entries.size){const [k,v]=this.entries.entries().next().value;this.entries.delete(k);this.dispose(v.canvas);this.bytes-=v.bytes;this.evictions++}this.entries.set(key,{canvas:cv,bytes});this.bytes+=bytes;return cv},
+ clear(){for(const v of this.entries.values())this.dispose(v.canvas);this.entries.clear();this.bytes=0},stats(){return{bytes:this.bytes,limit:this.limit,entries:this.entries.size,hits:this.hits,misses:this.misses,evictions:this.evictions}}};
 const api={structures,width:WIDTH,height:HEIGHT,revision:2,debug:false,
  ready:()=>Object.keys(files).every(k=>loaded[k]||failed[k]),
  failures:()=>Object.keys(files).filter(k=>failed[k]),
@@ -88,10 +89,13 @@ api.fern=function(ctx,x,y,scale,view,time,flowers=false){
 const noise=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
 const trails=structures.filter(s=>s.id!=='prey').map(s=>[2800,3000,s.entry.x,s.entry.y,155]);
 trails.push([4700,4680,5350,3600,140],[4100,2230,5250,1150,120],[1245,2680,1070,3860,105]);
+const trailSegments=[];for(const [a,b,c,d,w]of trails){let px=a,py=b;for(let k=1;k<=8;k++){const t=k/8,u=1-t,nx=u*u*u*a+3*u*u*t*(a+(c-a)*.35)+3*u*t*t*(a+(c-a)*.7)+t*t*t*c,ny=u*u*u*b+3*u*u*t*(b+(d-b)*.1)+3*u*t*t*d+t*t*t*d;const radius=w*.52;trailSegments.push({x:px,y:py,dx:nx-px,dy:(ny-py)*.62,len:(nx-px)**2+((ny-py)*.62)**2,r2:radius**2,l:Math.min(px,nx)-radius,r:Math.max(px,nx)+radius,t:Math.min(py,ny)-radius/.62,b:Math.max(py,ny)+radius/.62});px=nx;py=ny}}
+
 function segmentDistance(x,y,a,b,c,d){const dx=c-a,dy=d-b,k=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a-dx*k,(y-b-dy*k)*.62)}
 function meadowAt(x,y){
  if(Math.abs(x-riverX(y))<140||api.surfaceAt(x,y)||structures.some(s=>Math.abs(x-s.x)<s.w*.57&&y>s.y-390&&y<s.y+105))return 0;
- for(const [a,b,c,d,w]of trails){let px=a,py=b;for(let k=1;k<=8;k++){const t=k/8,u=1-t,nx=u*u*u*a+3*u*u*t*(a+(c-a)*.35)+3*u*t*t*(a+(c-a)*.7)+t*t*t*c,ny=u*u*u*b+3*u*u*t*(b+(d-b)*.1)+3*u*t*t*d+t*t*t*d;if(segmentDistance(x,y,px,py,nx,ny)<w*.52)return 0;px=nx;py=ny}}
+ for(const seg of trailSegments){if(x<seg.l||x>seg.r||y<seg.t||y>seg.b)continue;const dx=x-seg.x,dy=(y-seg.y)*.62,k=Math.max(0,Math.min(1,(dx*seg.dx+dy*seg.dy)/seg.len));if((dx-seg.dx*k)**2+(dy-seg.dy*k)**2<seg.r2)return 0}
+
  return Math.hypot(x-2800,(y-3000)*.8)<390?.35:1;
 }
 let meadowBands;
@@ -167,13 +171,14 @@ api.interior=function(ctx,s,view){
 // Each knot maps its painted pixel to an exact world position and support height.
 function surface(id,asset,x,y,w,h,knots,level){
  const path=knots.map(([u,v,z])=>({x:x+(u-.5)*w,y:y+(z-(1-v)*h)/.62,z}));
- const end=path[path.length-1];return{id,asset,x,y,w,h,path,level,summit:{x:end.x,y:end.y,z:end.z,rx:85,ry:48},lane:52};
+ const end=path[path.length-1],bounds={l:Math.min(...path.map(p=>p.x))-85,r:Math.max(...path.map(p=>p.x))+85,t:Math.min(...path.map(p=>p.y))-85,b:Math.max(...path.map(p=>p.y))+85};return{id,asset,x,y,w,h,path,level,bounds,summit:{x:end.x,y:end.y,z:end.z,rx:85,ry:48},lane:52};
 }
 const highrock=structures[0];
 const rock=surface('highrock','camp',highrock.x,highrock.y,highrock.w,highrock.h,[[.03,.98,0],[.12,.91,0],[.20,.71,65],[.31,.53,140],[.42,.35,220],[.63,.115,300]],300);
 const ridge=surface('forest-ridge','outcrop',5300,2150,850,850*798/1424,[[.02,.99,0],[.12,.90,0],[.25,.71,55],[.42,.50,115],[.68,.20,185]],185);
 api.surfaces=[rock,ridge];api.summit=id=>api.surfaces.find(t=>t.id===id)?.summit;
 function supportOn(t,x,y){
+ if(x<t.bounds.l||x>t.bounds.r||y<t.bounds.t||y>t.bounds.b)return null;
  const top=t.summit;if(((x-top.x)/top.rx)**2+((y-top.y)/top.ry)**2<=1)return top.z;
  let best=null;
  for(let i=0;i<t.path.length-1;i++){
