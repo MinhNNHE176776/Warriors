@@ -43,5 +43,5 @@ function components(data,w,h){
  const boxes=W.structures.map(s=>({id:s.id,l:s.x-s.w/2,r:s.x+s.w/2,t:s.y*.62-s.h,b:s.y*.62}));
  for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j],overlap=Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t));assert(overlap===0,`Structures overlap in projection: ${a.id}/${b.id}`);counts.layoutPairs++}
  const result={status:'PASS',kind:'runtime Canvas pixel tests; not a browser playtest',counts,worstConnectedFraction:worst,worstPose,elapsedMs:Date.now()-started};
- fs.writeFileSync(path.join(root,'production/qa/evidence/render-integrity.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+ fs.mkdirSync(path.join(root,'test-results'),{recursive:true});fs.writeFileSync(path.join(root,'test-results/render-integrity.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
 })().catch(error=>{console.error(error);process.exitCode=1});

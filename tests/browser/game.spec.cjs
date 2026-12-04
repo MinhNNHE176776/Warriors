@@ -3,7 +3,7 @@ const failures=new WeakMap();
 test.beforeEach(async({page})=>{
  const errors=[];failures.set(page,errors);page.on('pageerror',error=>errors.push(error.message));
  page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:4173/')&&r.status()>=400)errors.push(r.status()+' '+r.url())});
- await page.goto('/');await expect(page.locator('#start')).toBeEnabled();await page.locator('#start').click();await expect(page.locator('#gamehud')).toBeVisible();
+ await page.goto('/');await expect(page.locator('#start')).toBeEnabled();await page.locator('#start').click();await expect(page.locator('#portrait')).toBeVisible();
 });
 test.afterEach(async({page})=>{expect(failures.get(page),'No JS exceptions or missing local assets').toEqual([])});
 async function snap(page,info,name){await page.screenshot({path:info.outputPath(name+'.png'),fullPage:true})}
