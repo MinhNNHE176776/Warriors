@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "node tools/serve.cjs",
     "start": "node tools/serve.cjs",
-    "check": "node --check dist/characters.js && node --check dist/painted-art.js && node --check dist/world-art.js && node --check dist/origin-story.js && node --check dist/game.js && node --check tools/serve.cjs",
+    "check": "node --check dist/characters-3d.js && node --check dist/characters.js && node --check dist/painted-art.js && node --check dist/world-art.js && node --check dist/origin-story.js && node --check dist/game.js && node --check tools/serve.cjs",
     "test": "node tests/smoke/story-flow.cjs && node tests/smoke/origin-flow.cjs && node tests/visual/render-integrity.cjs && node tests/visual/arm-contract.cjs",
     "test:logic": "node tests/smoke/story-flow.cjs",
     "test:visual": "node tests/visual/render-integrity.cjs",
@@ -20,11 +20,14 @@
     "export:scene": "node tools/export-scene.cjs",
     "export:motion": "node tools/export-motion.cjs",
     "optimize:world": "node tools/optimize-world.cjs && node tools/prepare-environment.cjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "build:characters": "node tools/build-characters.cjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100",
     "@playwright/test": "1.65.2",
-    "sharp": "0.35.5"
+    "esbuild": "0.25.12",
+    "sharp": "0.35.5",
+    "three": "0.180.0"
   }
 }
