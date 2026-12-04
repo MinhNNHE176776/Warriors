@@ -104,6 +104,7 @@ function buildMeadow(){
   const t={x:px,y:py,s:.58+noise(n+3)*.55,t:noise(n+4)<.15?3:noise(n+5)<.5?4:2},gx=Math.floor(px/384),gy=Math.floor(py/96),key=gx+':'+gy;
   if(!meadowBands.has(key))meadowBands.set(key,{band:true,key,x:gx*384,y:(gy+1)*96,items:[]});meadowBands.get(key).items.push(t);
  }
+ for(const band of meadowBands.values()){let l=Infinity,r=-Infinity,top=Infinity,bottom=-Infinity;for(const card of band.items){const b=bounds.flora[card.t],h=(card.t===3?73:78)*card.s,w=h*(b[2]-b[0]+1)/(b[3]-b[1]+1),x=card.x-band.x,y=(card.y-band.y)*.62;l=Math.min(l,x-w*.75-3);r=Math.max(r,x+w*.75+3);top=Math.min(top,y-h-3);bottom=Math.max(bottom,y+10)}band.crop={l:Math.floor(l),top:Math.floor(top),w:Math.ceil(r)-Math.floor(l),h:Math.ceil(bottom)-Math.floor(top)}}
 }
 api.meadow=function(view,actors=[]){
  if(!meadowBands)buildMeadow();const origin=view.screen(0,0),z=view.zoom,out=[];
@@ -120,9 +121,9 @@ function grassCard(ctx,t,view,time,actors=[]){
 }
 api.grass=function(ctx,t,view,time,actors=[]){
  if(!loaded.flora)return;if(!t.band){grassCard(ctx,t,view,time,actors);return}
- const cv=raster.get('meadow:'+t.key,()=>{const cv=raster.canvas(ctx,576,176);if(!cv)return null;const local={zoom:1,screen:(x,y)=>({x:x-t.x+96,y:160+(y-t.y)*.62})},g=cv.getContext('2d');for(const card of t.items)grassCard(g,card,local,0,[]);return cv});
+ const cv=raster.get('meadow:'+t.key,()=>{const cv=raster.canvas(ctx,t.crop.w,t.crop.h);if(!cv)return null;const local={zoom:1,screen:(x,y)=>({x:x-t.x-t.crop.l,y:(y-t.y)*.62-t.crop.top})},g=cv.getContext('2d');for(const card of t.items)grassCard(g,card,local,0,[]);return cv});
  if(!cv){for(const card of t.items)grassCard(ctx,card,view,time,actors);return}
- const p=view.screen(t.x,t.y),z=view.zoom;ctx.drawImage(cv,p.x-96*z,p.y-160*z,576*z,176*z);
+ const p=view.screen(t.x,t.y),z=view.zoom;ctx.drawImage(cv,p.x+t.crop.l*z,p.y+t.crop.top*z,t.crop.w*z,t.crop.h*z);
 };
 api.atmosphere=function(ctx,view,time,indoors=false){
  const {W,H}=view;ctx.save();

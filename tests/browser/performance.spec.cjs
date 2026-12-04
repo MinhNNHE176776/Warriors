@@ -8,17 +8,17 @@ test('compare released and optimized PC frame costs',async({browser},info)=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:4173/');await expect(page.locator('#start')).toBeEnabled();await page.locator('#start').click();
   const scenes=[];
-  for(const [name,x,y,runningState]of [['camp-walk',2800,2500,false],['forest-run',5000,3200,true]]){
+  for(const [name,x,y,runningState]of [['camp-walk',2800,2500,false],['forest-run',5000,3200,true],['camera-pan',5350,3600,true]]){
    await page.evaluate(({x,y,runningState})=>{Object.assign(player,{x,y});keys={};target=null;navPath=[];cam={x,y:y-125};window.perfScene={runningState};if(!window.perfOriginalStep){window.perfOriginalStep=step;step=dt=>{window.perfOriginalStep(dt);moving=true;running=window.perfScene.runningState}}}, {x,y,runningState});
    // Warm the same scene for two seconds; cold-cache timing is recorded separately below.
-   const data=await page.evaluate(async()=>{
+   const data=await page.evaluate(async name=>{
     const warmStart=performance.now();await new Promise(resolve=>{function warm(){if(performance.now()-warmStart>=2000)resolve();else requestAnimationFrame(warm)}requestAnimationFrame(warm)});
-    const intervals=[],costs=[];let last=performance.now(),original=render;
-    render=()=>{const t=performance.now();original();costs.push(performance.now()-t)};
+    const intervals=[],costs=[];let last=performance.now(),original=render,index=0;
+    render=()=>{if(name==='camera-pan'){player.x=5350+Math.sin(index*.04)*220;player.y=3600+Math.cos(index*.04)*90;cam={x:player.x,y:player.y-125};index++}const t=performance.now();original();costs.push(performance.now()-t)};
     await new Promise(resolve=>{function sample(t){intervals.push(t-last);last=t;if(intervals.length<90)requestAnimationFrame(sample);else resolve()}requestAnimationFrame(sample)});render=original;
     const summarize=a=>{a=a.slice(1).sort((a,b)=>a-b);return{mean:a.reduce((x,y)=>x+y,0)/a.length,p50:a[Math.floor(a.length*.5)],p95:a[Math.floor(a.length*.95)]}};
     return{frameIntervalMs:summarize(intervals),renderCpuMs:summarize(costs),rasterCache:window.WarriorRasterCache?.stats()||null};
-   });
+   },name);
    data.name=name;data.observedFps=1000/data.frameIntervalMs.mean;scenes.push(data);
    if(variant==='optimized'){await page.screenshot({path:info.outputPath('performance-'+name+'.png')});expect(data.rasterCache.bytes).toBeLessThanOrEqual(data.rasterCache.limit)}
   }

@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id),canvas=$('world'),c=canvas.getContext('2d');
+const $=id=>document.getElementById(id),canvas=$('world'),c=canvas.getContext('2d',{alpha:false,desynchronized:true});
 let W=innerWidth,H=innerHeight,D=Math.min(devicePixelRatio||1,2),playing=false,paused=false,clock=0,previous=0,zoom=1,cam={x:800,y:900},keys={},target=null,dialogLines=[],dialogDone=null,dialogIndex=0,sound=false,audio=null,lastAttack=-5,toastTimer;
 const SPAWN={x:2800,y:2500},BORDER={x:5250,y:1150},HUNT={x:5350,y:3600};
 const SAVE='warriors-forest-v1',player={...SPAWN,hp:100,energy:100,herbs:0,stage:0,prey:0,plants:0,face:1,xp:0},catStyles={Firepaw:{fur:'#c66e32',light:'#e7a65b',dark:'#7d3f21',eyes:'#91bd65'},Graypaw:{fur:'#7e8991',light:'#bac2bd',dark:'#444d55',eyes:'#dabf68'},Bluestar:{fur:'#697f90',light:'#a8bcca',dark:'#3d5368',eyes:'#7fcae8'},Yellowfang:{fur:'#716e65',light:'#aaa591',dark:'#46473e',eyes:'#d1ba57'},Rogue:{fur:'#665047',light:'#947365',dark:'#332e2b',eyes:'#d7af53'}};
