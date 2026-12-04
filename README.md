@@ -1,3 +1,33 @@
+# Phát triển dự án từ GitHub
+
+Yêu cầu Node.js 22+ (khuyến nghị 24). Sau khi clone repository:
+
+```sh
+npm ci
+npm run dev
+```
+
+Mở `http://localhost:3000`. Đổi cổng bằng biến `PORT` nếu cần. Game cũng mở trực tiếp từ `dist/index.html`; không cần build hay server phía backend.
+
+```sh
+npm run check
+npm test
+```
+
+CI trong `.github/workflows/ci.yml` tự chạy hai kiểm tra này khi push hoặc mở pull request. CI không phát hành game và không cần token/secrets. Test hiện tại là VM/logic; trình duyệt và thiết bị thật cần được chơi thử riêng.
+
+- `dist/`: mã game và asset runtime.
+- `assets/environment-sources/`: PNG nguồn cho art môi trường.
+- `design/`: brief, level và asset specs.
+- `tests/`: kiểm thử game.
+- `tools/`: server phát triển, xuất artwork, tối ưu asset và Skill Router upstream.
+- `.claude/`, `.agents/skills/`: Game Studios và adapter routing đã tích hợp.
+- `production/`: nhật ký skill, bằng chứng và giới hạn QA.
+
+Các script `npm run export:*` cần devDependencies đã cài; xuất GIF còn cần `ffmpeg`. Xem `docs/DEVELOPMENT.md` và `THIRD_PARTY_NOTICES.md`. Phần dưới giữ tài liệu của bản game đã phát triển trong Cloud.
+
+---
+
 # Warriors — Lửa giữa rừng sâu · Anthropomorphic Edition
 
 Game fan-made tiếng Việt lấy cảm hứng từ Warriors. Một chương có thể chơi với nhân vật mèo nhân hoá, lông vẽ mềm, vằn tự nhiên và nhiều thời kỳ trưởng thành. Không phải game chính thức; lời thoại và diễn giải nhân hoá được viết mới.

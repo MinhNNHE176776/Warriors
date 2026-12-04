@@ -1,0 +1,23 @@
+{
+  "name": "warriors-forest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vietnamese fan-made Warriors 2.5D adventure with painted characters and ThunderClan camp",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "dev": "node tools/serve.cjs",
+    "start": "node tools/serve.cjs",
+    "check": "node --check dist/characters.js && node --check dist/painted-art.js && node --check dist/world-art.js && node --check dist/game.js && node --check tools/serve.cjs",
+    "test": "node tests/smoke/story-flow.cjs",
+    "export:characters": "node tools/export-art.cjs",
+    "export:evolution": "node tools/export-evolution.cjs",
+    "export:camp": "node tools/export-camp.cjs",
+    "export:scene": "node tools/export-scene.cjs",
+    "export:motion": "node tools/export-motion.cjs",
+    "optimize:world": "node tools/optimize-world.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.5"
+  }
+}

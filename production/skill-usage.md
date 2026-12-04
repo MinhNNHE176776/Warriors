@@ -47,3 +47,10 @@ Bản Canvas đang phát hành được dựng bằng Sites và hướng dẫn C
 - **Cloud runtime**: inspect the current environment and available preview infrastructure. Earlier managed preview relay failure remains unresolved; no forbidden file:// browser workaround is attempted.
 - Concrete implementation: 8 physical structures / 9 named places including the leader cave, interactive recovery/stocks/training/care, saved camp state, collision-aware walking routes, per-layer wind/canopy/lichen motion, fixed ground shadows, water glints, sampled character joints and map/structure footprint overlays.
 - Evidence: expanded story VM suite, actual Node Canvas exports (camp overview, eight-structure board and map/world rig). These are artwork exports, not browser screenshots; no human playtest or full smoke-check PASS claimed.
+
+## 2026-12-04 — GitHub import and continued development
+- skill-router: route repository work to the connected GitHub tools and Cloud repository guidance; no game-design pipeline or subagent needed.
+- plugin-management: discover and suggest the missing GitHub integration; connection was subsequently confirmed.
+- GitHub: authenticated login verified as MinhNNHE176776. CLI is used for repository creation and bulk Git push because those operations are not exposed by the connector's available tools; normal account authentication is used, no credentials written to source.
+- Prepared a separate full-history checkout, npm development commands/lockfile, CI and portable instruction paths. Original Sites checkout remains intact.
+- Re-ran syntax/game tests and reviewed tracked files/history for common credential patterns. Prior browser QA limitations remain unchanged.

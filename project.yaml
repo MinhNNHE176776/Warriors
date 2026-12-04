@@ -12,5 +12,5 @@ engine:
 modes:
   rigor: minimal
 commands:
-  build: node --check dist/game.js
-  test: node tests/smoke/story-flow.cjs
+  build: npm run check
+  test: npm test
