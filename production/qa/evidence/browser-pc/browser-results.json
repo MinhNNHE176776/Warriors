@@ -1,0 +1,405 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+      "/home/runner/work/Warriors/Warriors/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/runner/work/Warriors/Warriors/playwright.config.cjs",
+    "rootDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/MinhNNHE176776/Warriors/commit/0f467bdc87a3c07db71a713a558f8fd51712149c",
+        "commitHash": "0f467bdc87a3c07db71a713a558f8fd51712149c",
+        "buildHref": "https://github.com/MinhNNHE176776/Warriors/actions/runs/47329407125"
+      },
+      "gitCommit": {
+        "shortHash": "0f467bd",
+        "hash": "0f467bdc87a3c07db71a713a558f8fd51712149c",
+        "subject": "Focus browser QA on PC controls and two desktop window sizes",
+        "body": "Focus browser QA on PC controls and two desktop window sizes\n",
+        "author": {
+          "name": "Codex",
+          "email": "codex@openai.com",
+          "time": 1796385274000
+        },
+        "committer": {
+          "name": "Codex",
+          "email": "codex@openai.com",
+          "time": 1796385274000
+        },
+        "branch": "fix/asset-map-qa"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/Warriors/Warriors/test-results/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/MinhNNHE176776/Warriors/commit/0f467bdc87a3c07db71a713a558f8fd51712149c",
+            "commitHash": "0f467bdc87a3c07db71a713a558f8fd51712149c",
+            "buildHref": "https://github.com/MinhNNHE176776/Warriors/actions/runs/47329407125"
+          },
+          "gitCommit": {
+            "shortHash": "0f467bd",
+            "hash": "0f467bdc87a3c07db71a713a558f8fd51712149c",
+            "subject": "Focus browser QA on PC controls and two desktop window sizes",
+            "body": "Focus browser QA on PC controls and two desktop window sizes\n",
+            "author": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796385274000
+            },
+            "committer": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796385274000
+            },
+            "branch": "fix/asset-map-qa"
+          },
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/Warriors/Warriors/test-results/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/MinhNNHE176776/Warriors/commit/0f467bdc87a3c07db71a713a558f8fd51712149c",
+            "commitHash": "0f467bdc87a3c07db71a713a558f8fd51712149c",
+            "buildHref": "https://github.com/MinhNNHE176776/Warriors/actions/runs/47329407125"
+          },
+          "gitCommit": {
+            "shortHash": "0f467bd",
+            "hash": "0f467bdc87a3c07db71a713a558f8fd51712149c",
+            "subject": "Focus browser QA on PC controls and two desktop window sizes",
+            "body": "Focus browser QA on PC controls and two desktop window sizes\n",
+            "author": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796385274000
+            },
+            "committer": {
+              "name": "Codex",
+              "email": "codex@openai.com",
+              "time": 1796385274000
+            },
+            "branch": "fix/asset-map-qa"
+          },
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+        "snapshotDir": "/home/runner/work/Warriors/Warriors/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "browserName": "chromium",
+          "headless": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/browser-results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node tools/serve.cjs --host 127.0.0.1 --port 4173 --strictPort",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": false,
+      "timeout": 15000
+    }
+  },
+  "suites": [
+    {
+      "title": "game.spec.cjs",
+      "file": "game.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "boot, dialogue and world art load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3593,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T11:55:37.176Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-65c445762449da00b6f2",
+          "file": "game.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "walk through seven intact entrances and use interior services",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22432,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "highrock",
+                      "duration": 3112
+                    },
+                    {
+                      "title": "medicine",
+                      "duration": 3310
+                    },
+                    {
+                      "title": "nursery",
+                      "duration": 2897
+                    },
+                    {
+                      "title": "warriors",
+                      "duration": 2947
+                    },
+                    {
+                      "title": "apprentices",
+                      "duration": 2874
+                    },
+                    {
+                      "title": "elders",
+                      "duration": 2898
+                    },
+                    {
+                      "title": "entrance",
+                      "duration": 2836
+                    }
+                  ],
+                  "startTime": "2026-12-04T11:55:41.006Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-6a4dcb2538adc1578e77",
+          "file": "game.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "climb both painted rocks, jump and resume on the summit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15188,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "highrock",
+                      "duration": 6951
+                    },
+                    {
+                      "title": "forest-ridge",
+                      "duration": 6819
+                    }
+                  ],
+                  "startTime": "2026-12-04T11:56:03.454Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-1111179ac45ffeabaa95",
+          "file": "game.spec.cjs",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "workshop shows all cast, hero ages and eight animations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18178,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T11:56:18.654Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-6d75a252766ba3842eec",
+          "file": "game.spec.cjs",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "PC keyboard, mouse, map and window resize",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9339,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T11:56:36.851Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1aa8c21620fe7d13692-61d79f9e34f058ebfbcb",
+          "file": "game.spec.cjs",
+          "line": 59,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T11:55:36.696Z",
+    "duration": 69563.424,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
