@@ -1,0 +1,33 @@
+# Nhật ký sử dụng skill
+
+## 2026-12-04 — thêm hai repo do người dùng chỉ định
+
+### Đã cài
+- Claude Code Game Studios: 75 skill chính + 3 tên tương thích, giữ nguyên `.claude/skills`, references, scripts, docs, templates và agent definitions. Agent definitions được lưu nhưng không có agent nào được khởi chạy.
+- Skill Router: mã plugin gốc tại `tools/skill-router-upstream`; adapter Codex tại `.agents/skills/skill-router/SKILL.md`; skill setup gốc được expose tại `.agents/skills/skill-router-setup`.
+- Nguồn và commit chính xác: `skill-installation.lock.json`.
+- Phạm vi: Cloud workspace `/workspace` và dự án Warriors; không phải cài toàn tài khoản hay cài trên máy desktop của người dùng.
+
+### Đã thực sự áp dụng
+| Skill / thành phần | Cách áp dụng | Kết quả cụ thể |
+| --- | --- | --- |
+| Skill Router: quy tắc upstream + adapter Codex | Dò skill trước khi làm; phân biệt game mới với game đã có mã nguồn | `/workspace/skill-routes.md`, `/workspace/AGENTS.md`, `AGENTS.md`; chọn project-stage-detect cho lượt này |
+| Game Studios `project-stage-detect` | Đọc SKILL.md, resolve tier/engine/code root, chạy artifact-check, xem mã và test | `production/project-stage-report.md`: Pre-Production; thiếu brief và bằng chứng visual; không yêu cầu GDD/sprint ở minimal |
+| Router scripts gốc | Test cô lập qua Node: reminder → tracker → statusline → reset | PASS; không đồng nghĩa hook native Codex đã được đăng ký |
+
+### Chỉ đọc/tham khảo, không tính là đã thực hiện đầy đủ
+- `skill-router:setup`: đọc để hiểu cài đặt Claude Code; không sửa status line của tài khoản.
+- `art-bible`, `qa-plan`, `smoke-check`: đọc để chọn đúng quy trình/hiểu điều kiện; chưa hoàn tất các workflow này.
+- Kiểm tra Node `tests/smoke/story-flow.cjs` được chạy lại và PASS. Không gọi đây là smoke-check toàn phần hay playtest trình duyệt.
+
+### Bản game trước khi cài hai repo
+Bản Canvas đang phát hành được dựng bằng Sites và hướng dẫn Cloud. Không gán ngược công lao dựng bản đó cho Game Studios. Lượt này thêm framework, routing, cấu hình và chẩn đoán; không thay đổi gameplay/đồ họa hay phát hành lại game.
+
+## 2026-12-04 — dựng lại game với nhân vật nhân hoá và animation
+
+- **skill-router**: đọc route và adapter trước khi làm. Chọn asset-spec theo yêu cầu hình ảnh/animation của game có sẵn; không tạo prototype trùng hoặc gán vai trò giả cho skill đã cài.
+- **Game Studios / asset-spec (solo)**: áp dụng nhánh minimal, bám Label của brief thay vì yêu cầu art bible. Viết `design/game-brief.md`, `design/assets/specs/anthro-cast-assets.md`, `design/assets/asset-manifest.md`; cụ thể hoá 6 mô hình, rig chia khớp và 8 trạng thái; triển khai tại `dist/characters.js`. Yêu cầu người dùng đã xác định art/animation và cho phép dựng lại; không hỏi lại các xác nhận ghi file thường lệ. art-director và technical-artist không chạy, không có sign-off độc lập.
+- **sites:sites**: tái sử dụng Site ID, kiểm tra audience, chuẩn bị source/archive và phát hành bản cập nhật. Helpers Sites không có trên filesystem; dùng Git/đóng gói trực tiếp, truyền credential qua stdin và chỉ giữ trong bộ nhớ.
+- **cloud-environment-runtime / cloud-desktop**: xem trạng thái/hướng dẫn QA. Managed preview lỗi relay; trình duyệt từ chối file:// nên không thử vượt chính sách. Xuất artwork bằng Canvas trong Node để kiểm tra hình, không gán nó là screenshot hoặc browser playtest.
+- **Không tính là đã chạy**: art-bible chỉ được đọc khi routing; không hoàn tất workflow đó. smoke-check không được chạy đầy đủ vì chưa có xác nhận/quan sát trình duyệt. Không có subagent được khởi chạy.
+- Kết quả chính: nhân vật biped có tóc/markings/trang phục riêng, gameplay animation gắn input và thời điểm contact; workshop xem cả dàn cast, phát/dừng và scrub; thêm nhảy/rình săn thực; giữ luồng chương I và lưu/tải.

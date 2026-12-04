@@ -1,0 +1,20 @@
+{
+  "description": "Skill routing reminder + per-turn skill tracking for the statusline",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/skill-reminder.js\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Skill|Read|mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/skill-tracker.js\"" }
+        ]
+      }
+    ]
+  }
+}

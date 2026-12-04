@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="skill-router: nhắc AI chọn đúng skill, hiện skill trên status line">
+  <style>
+    :root { --bg1:#fbf8f4; --bg2:#f3ece3; --ink:#1c1917; --muted:#57534e; --card:#ffffff; --line:#e7dccd; --accent:#ea580c; --accent2:#d97706; --ok:#15803d; --tip:#7c3aed; --bar:#f5efe7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg1:#14110f; --bg2:#1f1a16; --ink:#f5f5f4; --muted:#a8a29e; --card:#1c1814; --line:#3a3029; --accent:#fdba74; --accent2:#fcd34d; --ok:#86efac; --tip:#c4b5fd; --bar:#272019; }
+    }
+    .title { font: 700 58px 'Segoe UI', -apple-system, system-ui, sans-serif; fill: var(--ink); letter-spacing: -1px; }
+    .sub   { font: 400 22px 'Segoe UI', -apple-system, system-ui, sans-serif; fill: var(--muted); }
+    .chip  { font: 600 14px 'Segoe UI', system-ui, sans-serif; fill: var(--accent); }
+    .m     { font: 500 14px 'Cascadia Code', Consolas, 'SF Mono', monospace; fill: var(--muted); }
+    .mi    { font: 600 14px 'Cascadia Code', Consolas, 'SF Mono', monospace; fill: var(--ink); }
+    .ma    { font: 700 14px 'Cascadia Code', Consolas, 'SF Mono', monospace; fill: var(--accent); }
+    .mt    { font: 700 14px 'Cascadia Code', Consolas, 'SF Mono', monospace; fill: var(--tip); }
+    .ms    { font: 600 13px 'Cascadia Code', Consolas, 'SF Mono', monospace; fill: var(--accent2); }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--bg1)"/><stop offset="1" stop-color="var(--bg2)"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--tip)"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="var(--line)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="340" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="340" rx="18" fill="url(#grid)" opacity=".45"/>
+  <rect x="0" y="334" width="1280" height="6" fill="url(#acc)"/>
+
+  <!-- signpost icon -->
+  <g transform="translate(66,52)">
+    <rect x="18" y="0" width="5" height="44" rx="2" fill="var(--muted)"/>
+    <path d="M23 4 h26 l8 7 l-8 7 h-26 z" fill="var(--accent)"/>
+    <path d="M18 22 h-22 l-8 7 l8 7 h22 z" fill="var(--tip)"/>
+  </g>
+  <text x="140" y="92" class="title">skill-router</text>
+  <text x="66" y="148" class="sub">Nhắc AI chọn đúng skill cho từng việc,</text>
+  <text x="66" y="178" class="sub">hiện skill đang dùng và gợi ý cho lần sau.</text>
+
+  <g transform="translate(66,214)">
+    <rect width="168" height="34" rx="17" fill="none" stroke="var(--accent)" stroke-opacity=".55"/>
+    <text x="84" y="22" text-anchor="middle" class="chip">UserPromptSubmit</text>
+    <rect x="180" width="130" height="34" rx="17" fill="none" stroke="var(--accent)" stroke-opacity=".55"/>
+    <text x="245" y="22" text-anchor="middle" class="chip">PostToolUse</text>
+    <rect x="322" width="112" height="34" rx="17" fill="none" stroke="var(--accent)" stroke-opacity=".55"/>
+    <text x="378" y="22" text-anchor="middle" class="chip">status line</text>
+    <rect x="446" width="134" height="34" rx="17" fill="none" stroke="var(--accent)" stroke-opacity=".55"/>
+    <text x="513" y="22" text-anchor="middle" class="chip">Claude Code</text>
+  </g>
+
+  <!-- right: terminal mock -->
+  <g transform="translate(700,40)">
+    <rect width="516" height="262" rx="14" fill="var(--card)" stroke="var(--line)"/>
+    <rect width="516" height="38" rx="14" fill="var(--bg2)"/>
+    <rect y="24" width="516" height="14" fill="var(--bg2)"/>
+    <circle cx="22" cy="19" r="6" fill="#ef4444"/><circle cx="42" cy="19" r="6" fill="#f59e0b"/><circle cx="62" cy="19" r="6" fill="#22c55e"/>
+    <text x="258" y="24" text-anchor="middle" class="m" style="font-size:12px">claude</text>
+
+    <text x="22" y="70" class="mi">&gt; tải ảnh chapter 1-31 bằng opencli</text>
+    <text x="22" y="104" class="ma">🔧 Dùng: `browser-automation`</text>
+    <text x="22" y="126" class="m">   — lái Chrome qua OpenCLI, cuộn từng đoạn</text>
+    <text x="22" y="152" class="m">   … 31/31 chapter, 1081 trang …</text>
+    <text x="22" y="186" class="mt">💡 Lần sau: gõ `/browser-automation`</text>
+
+    <!-- status line -->
+    <rect x="12" y="214" width="492" height="34" rx="8" fill="var(--bar)" stroke="var(--line)"/>
+    <text x="26" y="236" class="ms">🔧 Skill  browser-automation · agent-reach</text>
+  </g>
+</svg>

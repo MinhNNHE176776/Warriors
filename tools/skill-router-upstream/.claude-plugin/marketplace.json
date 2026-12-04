@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "skill-router",
+  "description": "Local marketplace for the skill-router plugin",
+  "owner": { "name": "dinocanfly" },
+  "plugins": [
+    {
+      "name": "skill-router",
+      "description": "Nhắc AI chọn đúng skill cho từng việc, báo skill đang dùng trên status line và gợi ý skill cho lần sau",
+      "source": "./",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ]
+}

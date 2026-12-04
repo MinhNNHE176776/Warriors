@@ -1,22 +1,34 @@
-# Warriors — Lửa giữa rừng sâu
+# Warriors — Lửa giữa rừng sâu · Anthropomorphic Edition
 
-Game fan-made tiếng Việt, một chương hoàn chỉnh lấy cảm hứng từ chặng đầu Warriors: Into the Wild. Không phải game chính thức. Lời thoại được viết mới.
+Game fan-made tiếng Việt lấy cảm hứng từ Warriors. Một chương có thể chơi với nhân vật mèo nhân hoá, nét viền đậm và mảng bóng cel. Không phải game chính thức; lời thoại và diễn giải nhân hoá được viết mới.
 
-Mở `dist/index.html` trong trình duyệt hiện đại, hoặc phục vụ thư mục `dist` bằng HTTP. Không cần cài dependency hay build. Game dùng Canvas 2D với phép chiếu xiên, depth sorting và nhân vật 2D trên mặt phẳng có chiều sâu: phong cách 2,5D, không phải mô hình 3D.
+## Chạy
+Mở `dist/index.html` bằng trình duyệt hiện đại hoặc phục vụ thư mục `dist` qua HTTP. Không cần build hoặc cài dependency để chơi. Các font Google Fonts có font hệ thống dự phòng.
 
 ## Chơi
-WASD / mũi tên: đi; Shift: chạy; E: tương tác; Space: vồ; Q: dùng dược thảo; M: bản đồ; J: nhật ký; Esc: tùy chọn. Có điều khiển cảm ứng. Nhấp mặt đất để di chuyển. Game lưu tự động vào localStorage trên thiết bị, không đồng bộ tài khoản.
+- WASD / mũi tên: đi; Shift: chạy; Space: nhảy; giữ C: rình săn.
+- F: vồ mồi khi ở gần con mồi trong nhiệm vụ săn, hoặc tấn công.
+- E: tương tác; Q: dùng dược thảo; M: bản đồ; J: nhật ký; V: xưởng nhân vật; Esc: đóng cửa sổ/tùy chọn.
+- Có nút cảm ứng tương ứng; nút Chạy/Rình trên cảm ứng bật/tắt chế độ. Nhấp mặt đất để đi tới vị trí đó.
+- Nhấn “Tiếp tục” ở màn đầu để tải tiến trình localStorage trên trình duyệt hiện tại. Bản lưu cũ cùng key tiếp tục được hỗ trợ.
 
-## Nội dung
-Nói chuyện Bluestar → săn 3 con mồi → tìm 3 cúc vạn thọ → bảo vệ biên giới → trở về trại. Graypaw và Yellowfang có hướng dẫn. Có thể thất bại, được đưa về trại, rồi thử lại.
+## Nội dung bản dựng lại
+Firepaw là nhân vật điều khiển trong chương truyện. Bluestar, Graypaw, Yellowfang và Sandstorm ở trong rừng; Tigerclaw thực hiện bài kiểm tra chiến đấu. Mỗi mô hình có tóc/lông, tai, màu mắt, biểu cảm, vằn, trang phục và tỷ lệ riêng. Xưởng nhân vật xem được cả 6 mô hình với 8 trạng thái: idle, walk, run, jump, stalk, pounce, attack, hurt. Có phát/dừng, tua phase và đổi hướng. Đây là rig vector khớp, không phải sprite sheet bitmap hay mô hình 3D.
+
+Nhảy có độ cao thực, lấy đà và tiếp đất. Rình di chuyển chậm, còn chạy gần con mồi sẽ làm nó hoảng. Vồ nhận kết quả tại thời điểm chạm; các hành động không chồng lệnh. Tigerclaw có wind-up trước khi ra đòn, recoil khi người chơi trúng đòn và cú quét có thể tránh bằng nhảy đúng lúc. Trạng thái chơi đóng băng khi mở đối thoại/modal. Rừng chiếu xiên 2,5D, sắp xếp lớp và làm mờ cây chắn nhân vật.
 
 ## Skill đã sử dụng
-- **sites:sites**: triển khai game web tĩnh, chuẩn bị manifest, đóng gói và xuất bản riêng tư.
-- **cloud-environment:cloud-environment-runtime**: đọc trạng thái và hướng dẫn môi trường, kiểm tra source và bản dựng.
-- **cloud-environment:cloud-desktop**: hướng dẫn kiểm tra giao diện và luồng chơi qua trình duyệt Cloud.
+Chi tiết theo từng lượt: `production/skill-usage.md`.
+- `skill-router` (adapter Codex từ duckop102/skill-router): chọn quy trình theo yêu cầu dựng lại.
+- Game Studios `asset-spec`, chế độ solo: đặc tả dàn nhân vật và animation, bám `design/game-brief.md` và ảnh chart người dùng gửi. Không thực hiện/không tuyên bố đã qua art-bible hay đánh giá độc lập từ art-director/technical-artist.
+- `sites:sites`: đóng gói và phát hành vào Site hiện tại, giữ nguyên audience riêng tư.
+- Cloud runtime / desktop: hướng dẫn chạy, giới hạn preview và kiểm tra bản dựng.
 
-Không dùng skill Pets vì skill đó tạo companion của ChatGPT, không dành cho nhân vật trong game.
+Bộ 75 skill Game Studios + 3 alias nằm tại `.claude/skills`, expose qua `.agents/skills`. Mã Skill Router gốc ở `tools/skill-router-upstream`, adapter ở `.agents/skills/skill-router`. Native hook/status line Claude Code không tự chạy trong Codex. Commit nguồn được khóa tại `skill-installation.lock.json`; phạm vi cài là workspace, không toàn tài khoản/desktop.
 
-## Art
-Tham chiếu do người dùng cung cấp: https://www.pinterest.com/pin/419327415289518205/
-Bảng nhân vật được dùng để tham khảo màu lông, mắt và vằn. Hình trong game được vẽ hoàn toàn bằng mã Canvas, không nhúng hoặc sao chép bảng ảnh. Font Google Fonts; nếu offline dùng font hệ thống.
+## Kiểm tra & bản xuất artwork
+`node --check dist/characters.js` và `node --check dist/game.js` kiểm tra cú pháp.
+
+`node tests/smoke/story-flow.cjs` kiểm tra luồng truyện, lưu/tải, nhảy, chạy/rình, đóng băng action, khóa hành động, bắt mồi đúng thời điểm, trúng đòn, né khi nhảy và lấy mẫu 6 nhân vật × 8 trạng thái × 5 phase. Đây là VM với DOM/Canvas mô phỏng, không phải playtest trình duyệt.
+
+Các lệnh `node tools/export-art.cjs`, `node tools/export-scene.cjs` và `node tools/export-motion.cjs` xuất rig/world thực bằng `@napi-rs/canvas` (có trong môi trường tạo bản này); motion còn dùng `ffmpeg`. Những công cụ này chỉ dành cho tác giả, không phải dependency runtime của game. Output ở `production/qa/evidence`. Artwork/GIF xuất trực tiếp từ renderer không phải ảnh chụp UI trình duyệt. Báo cáo giới hạn xác minh tại `production/qa/rebuild-2026-12-04.md`.

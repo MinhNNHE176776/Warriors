@@ -1,0 +1,6 @@
+{
+  "name": "skill-router",
+  "description": "Nhắc AI chọn đúng skill cho từng việc, báo skill đang dùng trên status line và gợi ý skill cho lần sau",
+  "version": "1.0.0",
+  "author": { "name": "dinocanfly" }
+}

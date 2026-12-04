@@ -1,0 +1,16 @@
+schema_version: 1
+framework:
+  version: 1.3.0
+  last_upgraded: 2026-12-04
+project:
+  name: Warriors — Lửa giữa rừng sâu
+  goal: hobby
+engine:
+  name: Web
+  code_root: dist
+  test_root: tests
+modes:
+  rigor: minimal
+commands:
+  build: node --check dist/game.js
+  test: node tests/smoke/story-flow.cjs

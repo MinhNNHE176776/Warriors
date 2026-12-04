@@ -1,0 +1,17 @@
+{
+  "installed_at": "2026-12-04",
+  "scope": "current Cloud workspace and Warriors project; not desktop-global",
+  "codex_adapter": ".agents/skills/skill-router/SKILL.md",
+  "upstreams": [
+    {
+      "name": "game-studios",
+      "url": "https://github.com/donchitos/claude-code-game-studios.git",
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a"
+    },
+    {
+      "name": "skill-router",
+      "url": "https://github.com/duckop102/skill-router.git",
+      "commit": "ba78502601dfdeb14a1e51f53808f8e44c05d9fb"
+    }
+  ]
+}
