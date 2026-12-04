@@ -1,5 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('world'),c=canvas.getContext('2d',{alpha:false,desynchronized:true});
+let sceneDirty=true;
 let W=innerWidth,H=innerHeight,D=Math.min(devicePixelRatio||1,2),playing=false,paused=false,clock=0,previous=0,zoom=1,cam={x:800,y:900},keys={},target=null,dialogLines=[],dialogDone=null,dialogIndex=0,sound=false,audio=null,lastAttack=-5,toastTimer;
 const SPAWN={x:2800,y:2500},BORDER={x:5250,y:1150},HUNT={x:5350,y:3600};
 const SAVE='warriors-forest-v1',player={...SPAWN,hp:100,energy:100,herbs:0,stage:0,prey:0,plants:0,face:1,xp:0},catStyles={Firepaw:{fur:'#c66e32',light:'#e7a65b',dark:'#7d3f21',eyes:'#91bd65'},Graypaw:{fur:'#7e8991',light:'#bac2bd',dark:'#444d55',eyes:'#dabf68'},Bluestar:{fur:'#697f90',light:'#a8bcca',dark:'#3d5368',eyes:'#7fcae8'},Yellowfang:{fur:'#716e65',light:'#aaa591',dark:'#46473e',eyes:'#d1ba57'},Rogue:{fur:'#665047',light:'#947365',dark:'#332e2b',eyes:'#d7af53'}};
@@ -20,7 +21,7 @@ for(let i=0;i<650;i++){
 const treeGrid=new Map();for(const t of trees){const key=Math.floor(t.x/128)+','+Math.floor(t.y/128);if(!treeGrid.has(key))treeGrid.set(key,[]);treeGrid.get(key).push(t)}
 function treeBlocks(x,y){const gx=Math.floor(x/128),gy=Math.floor(y/128);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(const t of treeGrid.get((gx+dx)+','+(gy+dy))||[])if(Math.hypot(t.x-x,(t.y-y)*.8)<t.w*.48)return true;return false}
 const tufts=Array.from({length:600},(_,i)=>({x:rand(i+500)*WarriorWorld.width,y:rand(i+910)*WarriorWorld.height,s:3+rand(i+300)*10,seed:i}));
-function resize(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);canvas.width=W*D;canvas.height=H*D;zoom=Math.max(.55,Math.min(1.25,W/1440,H/900));}
+function resize(){sceneDirty=true;W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);canvas.width=W*D;canvas.height=H*D;zoom=Math.max(.55,Math.min(1.25,W/1440,H/900));}
 addEventListener('resize',resize);resize();
 function screen(x,y,z=0){return {x:W/2+(x-cam.x)*zoom,y:H*.54+(y-cam.y)*.62*zoom-z*zoom}}
 function ellipse(x,y,rx,ry,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()}
@@ -81,7 +82,7 @@ function respawn(){player.hp=100;player.energy=100;Object.assign(player,SPAWN);e
 function loop(t){if(!WarriorPaint.ready()||!WarriorWorld.ready()){previous=t;requestAnimationFrame(loop);return}const dt=Math.max(0,Math.min((t-previous)/1000||0,.1));previous=t;uiClock+=dt;if(!paused||gallery)clock+=dt;
 // Catch up ordinary delayed frames in <=20ms simulation steps, with bounded work.
 for(let remaining=dt;remaining>1e-6;){const slice=Math.min(.02,remaining);step(slice);remaining-=slice}
-if(paused){if(gallery)renderGallery();else renderPlacePreview()}else render();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+if(paused&&!sceneDirty){if(gallery)renderGallery();else renderPlacePreview()}else{render();sceneDirty=false}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 
 function distance(p){return Math.hypot(p.x-player.x,p.y-player.y,WarriorWorld.heightAt(p.x,p.y)-WarriorWorld.heightAt(player.x,player.y))}
 function save(){if(!playing)return;try{localStorage.setItem(SAVE,JSON.stringify({worldRevision:WarriorWorld.revision,player,prey:prey.map(p=>p.alive),herbs:herbs.map(p=>p.taken),enemy,camp:campState}));}catch(e){}}
