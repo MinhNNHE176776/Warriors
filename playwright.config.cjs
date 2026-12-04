@@ -4,6 +4,6 @@ module.exports=defineConfig({
  outputDir:'test-results/browser-artifacts',
  reporter:[['list'],['json',{outputFile:'test-results/browser-results.json'}],['html',{outputFolder:'playwright-report',open:'never'}]],
  use:{baseURL:'http://127.0.0.1:4173',browserName:'chromium',headless:true,trace:'off',screenshot:'only-on-failure'},
- projects:[{name:'desktop',use:{viewport:{width:1440,height:900}}},{name:'phone',use:{viewport:{width:390,height:844},isMobile:true,hasTouch:true}}],
+ projects:[{name:'desktop',use:{viewport:{width:1440,height:900}}}],
  webServer:{command:'node tools/serve.cjs --host 127.0.0.1 --port 4173 --strictPort',url:'http://127.0.0.1:4173',reuseExistingServer:false,timeout:15000}
 });

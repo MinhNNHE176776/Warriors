@@ -36,7 +36,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Install Chromium on the CI runner
         run: npx playwright install --with-deps chromium
-      - name: Exercise desktop and phone UI
+      - name: Exercise PC keyboard, mouse and game UI
         run: npm run test:browser
       - name: Preserve browser screenshots, traces and report
         if: always()
@@ -59,8 +59,9 @@ jobs:
             test-results/browser-artifacts/**/medicine-inside.png
             test-results/browser-artifacts/**/highrock-summit.png
             test-results/browser-artifacts/**/forest-ridge-summit.png
-            test-results/browser-artifacts/**/phone-world.png
-            test-results/browser-artifacts/**/phone-map.png
+            test-results/browser-artifacts/**/pc-controls.png
+            test-results/browser-artifacts/**/pc-map.png
+            test-results/browser-artifacts/**/pc-1280x720.png
             test-results/browser-artifacts/**/character-workshop.png
             test-results/browser-artifacts/**/test-failed-1.png
             test-results/browser-artifacts/**/error-context.md

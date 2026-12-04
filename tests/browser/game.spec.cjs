@@ -13,14 +13,13 @@ test('boot, dialogue and world art load',async({page},info)=>{
  await expect.poll(()=>page.evaluate(()=>WarriorPaint.ready()&&WarriorWorld.ready()&&WarriorWorld.failures().length===0)).toBe(true);
  await snap(page,info,'camp-start');
  await page.evaluate(()=>{const n=npcs.find(n=>n.name==='Bluestar');player.x=n.x;player.y=n.y;cam={x:player.x,y:player.y-140}});
- if(info.project.name==='phone')await page.locator('#touchAction').tap();else await page.keyboard.press('e');
+ await page.keyboard.press('e');
  await expect(page.locator('#dialog')).toBeVisible();await expect(page.locator('#speakername')).toHaveText('Bluestar');
  await page.locator('#nextdialog').click();await page.locator('#nextdialog').click();
  await expect(page.locator('#questtitle')).toHaveText('Bài học săn đầu tiên');
 });
 
 test('walk through seven intact entrances and use interior services',async({page},info)=>{
- test.skip(info.project.name!=='desktop','Phone controls have a separate pointer test');
  for(const id of ['highrock','medicine','nursery','warriors','apprentices','elders','entrance'])await test.step(id,async()=>{
   await place(page,id);await snap(page,info,id+'-outside');
   const before=await page.evaluate(()=>({x:player.x,y:player.y}));
@@ -37,7 +36,6 @@ test('walk through seven intact entrances and use interior services',async({page
 });
 
 test('climb both painted rocks, jump and resume on the summit',async({page},info)=>{
- test.skip(info.project.name!=='desktop','Desktop route and keyboard path');
  for(const id of ['highrock','forest-ridge'])await test.step(id,async()=>{
   await page.evaluate(id=>{const t=WarriorWorld.surfaces.find(t=>t.id===id),p=t.path[0];player.x=p.x-15;player.y=p.y+18;keys={};target=null;navPath=[];cam={x:player.x,y:player.y-125};},id);
   await page.locator('#map').click();await page.locator(id==='highrock'?'#climbHighrock':'#climbRidge').click();
@@ -50,7 +48,6 @@ test('climb both painted rocks, jump and resume on the summit',async({page},info
 });
 
 test('workshop shows all cast, hero ages and eight animations',async({page},info)=>{
- test.skip(info.project.name!=='desktop','Full workshop inspection on desktop');
  await page.locator('#workshop').click();
  for(const name of ['Firepaw','Graypaw','Bluestar','Yellowfang','Sandstorm','Tigerclaw']){await page.locator('[data-character="'+name+'"]').click();await expect(page.locator('#gallery-name')).toHaveText(name)}
  await page.locator('[data-character="Firepaw"]').click();
@@ -59,13 +56,16 @@ test('workshop shows all cast, hero ages and eight animations',async({page},info
  await snap(page,info,'character-workshop');await page.locator('#closemodal').click();expect(await page.evaluate(()=>paused)).toBe(false);
 });
 
-test('phone framing, pointer movement, touch jump and camp map',async({page},info)=>{
- test.skip(info.project.name!=='phone','Emulated phone only');
- const start=await page.evaluate(()=>player.x),box=await page.locator('[data-key="d"]').boundingBox();
- await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await expect.poll(()=>page.evaluate(()=>player.x)).toBeGreaterThan(start+25);await page.mouse.up();
- await page.locator('#touchJump').tap();await expect.poll(()=>page.evaluate(()=>action?.kind||null)).toBe('jump');await expect.poll(()=>page.evaluate(()=>action===null)).toBe(true);
- const playerBox=await page.locator('.player').boundingBox(),questBox=await page.locator('.quest').boundingBox();expect(questBox.y).toBeGreaterThan(playerBox.y+playerBox.height+5);await expect(page.locator('.bottom')).toBeHidden();
- await snap(page,info,'phone-world');await page.locator('#campMap').tap();await expect(page.locator('#toast')).not.toHaveClass(/show/);await expect(page.locator('#bigmap')).toBeVisible();
- const viewport=page.viewportSize(),modal=await page.locator('.modal-card').boundingBox();expect(modal.width).toBeLessThanOrEqual(viewport.width);
- await snap(page,info,'phone-map');await page.locator('#climbHighrock').tap();await expect(page.locator('#modal')).toBeHidden();await expect.poll(()=>page.evaluate(()=>navPath.length)).toBeGreaterThan(0);
+test('PC keyboard, mouse, map and window resize',async({page},info)=>{
+ const start=await page.evaluate(()=>player.x);
+ await page.keyboard.down('Shift');await page.keyboard.down('d');await expect.poll(()=>page.evaluate(()=>player.x)).toBeGreaterThan(start+60);await page.keyboard.up('d');await page.keyboard.up('Shift');
+ expect(await page.evaluate(()=>player.energy)).toBeLessThan(100);
+ await page.keyboard.press('Space');await expect.poll(()=>page.evaluate(()=>action?.kind||null)).toBe('jump');await expect.poll(()=>page.evaluate(()=>action===null)).toBe(true);
+ const target=await page.evaluate(()=>({x:player.x-100,y:player.y})),point=await page.evaluate(p=>screen(p.x,p.y),target);
+ await page.mouse.click(point.x,point.y);await expect.poll(()=>page.evaluate(p=>Math.hypot(player.x-p.x,player.y-p.y),target)).toBeLessThan(15);
+ await snap(page,info,'pc-controls');await page.keyboard.press('m');await expect(page.locator('#bigmap')).toBeVisible();await expect(page.locator('#toast')).toHaveCSS('visibility','hidden');
+ await snap(page,info,'pc-map');await page.locator('#climbHighrock').click();await expect(page.locator('#modal')).toBeHidden();await expect.poll(()=>page.evaluate(()=>navPath.length)).toBeGreaterThan(0);
+ await page.keyboard.press('a');
+ await page.setViewportSize({width:1280,height:720});await expect.poll(()=>page.evaluate(()=>W)).toBe(1280);await expect(page.locator('#portrait')).toBeVisible();await expect(page.locator('#map')).toBeVisible();
+ await snap(page,info,'pc-1280x720');
 });
