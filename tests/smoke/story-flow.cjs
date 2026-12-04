@@ -70,6 +70,12 @@ for(const name of ['Rusty','Firepaw','Fireheart','Firestar','Graypaw','Bluestar'
 }
 // Old saves in newly enlarged walls are moved to the closest safe ground.
 player.x=WarriorWorld.find('medicine').room.x+WarriorWorld.find('medicine').room.rx;player.y=WarriorWorld.find('medicine').room.y;save();startGame(true);check(canMove(player.x,player.y),'Repair old blocked save');
+// Full camp-to-summit approaches must reach the ground apron, not start inside a collider.
+for(const t of WarriorWorld.surfaces){
+ Object.assign(player,SPAWN);routeTo(t.summit,t.id);check(navPath.length>0,'Connected approach from camp '+t.id);
+ for(let i=0;i<2400&&navPath.length;i++)step(.04);
+ check(Math.hypot(player.x-t.summit.x,player.y-t.summit.y)<12,'Physical approach reaches '+t.id);
+}
 // Legacy layout migration preserves progress and inventory while relocating safely.
 player.stage=3;player.herbs=2;campState.food=4;save();let legacy=JSON.parse(localStorage.getItem(SAVE));delete legacy.worldRevision;legacy.player.x=1110;legacy.player.y=890;localStorage.setItem(SAVE,JSON.stringify(legacy));startGame(true);
 check(player.x===SPAWN.x&&player.y===SPAWN.y,'Legacy save relocated to expanded camp');check(player.stage===3&&player.herbs===2&&campState.food===4,'Legacy inventory and chapter preserved');

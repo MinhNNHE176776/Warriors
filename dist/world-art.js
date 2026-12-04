@@ -109,8 +109,8 @@ function surface(id,asset,x,y,w,h,knots,level){
  const end=path[path.length-1];return{id,asset,x,y,w,h,path,level,summit:{x:end.x,y:end.y,z:end.z,rx:85,ry:48},lane:52};
 }
 const highrock=structures[0];
-const rock=surface('highrock','camp',highrock.x,highrock.y,highrock.w,highrock.h,[[.12,.91,0],[.20,.71,65],[.31,.53,140],[.42,.35,220],[.63,.115,300]],300);
-const ridge=surface('forest-ridge','outcrop',5300,2150,850,850*798/1424,[[.12,.90,0],[.25,.71,55],[.42,.50,115],[.68,.20,185]],185);
+const rock=surface('highrock','camp',highrock.x,highrock.y,highrock.w,highrock.h,[[.03,.98,0],[.12,.91,0],[.20,.71,65],[.31,.53,140],[.42,.35,220],[.63,.115,300]],300);
+const ridge=surface('forest-ridge','outcrop',5300,2150,850,850*798/1424,[[.02,.99,0],[.12,.90,0],[.25,.71,55],[.42,.50,115],[.68,.20,185]],185);
 api.surfaces=[rock,ridge];api.summit=id=>api.surfaces.find(t=>t.id===id)?.summit;
 function supportOn(t,x,y){
  const top=t.summit;if(((x-top.x)/top.rx)**2+((y-top.y)/top.ry)**2<=1)return top.z;
@@ -154,7 +154,7 @@ api.route=function(from,to,walkable){
  if(!walkable(start.x*size,start.y*size)||!edge(from,{x:start.x*size,y:start.y*size})){let found=null;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const p={x:start.x+dx,y:start.y+dy},q={x:p.x*size,y:p.y*size};if(walkable(q.x,q.y)&&edge(from,q)&&(!found||Math.hypot(q.x-from.x,q.y-from.y)<found.d))found={...p,d:Math.hypot(q.x-from.x,q.y-from.y)}}if(!found)return[];start=found}
  const sk=key(start.x,start.y),best=new Map([[sk,0]]),came=new Map(),seen=new Set();let final=null;push({...start,g:0,f:0});
  const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
- for(let i=0;heap.length&&i<60000;i++){
+ for(let i=0;heap.length&&i<20000;i++){
   const n=pop(),k=key(n.x,n.y);if(seen.has(k))continue;seen.add(k);const a={x:n.x*size,y:n.y*size};
   if(Math.hypot(a.x-to.x,a.y-to.y)<size*1.4&&edge(a,to)){final=k;break}
   for(const [dx,dy]of dirs){const x=n.x+dx,y=n.y+dy,nk=key(x,y),b={x:x*size,y:y*size};if(x<0||x>=cols||y<0||y>=rows||seen.has(nk)||!walkable(b.x,b.y)||!edge(a,b))continue;if(dx&&dy&&(!walkable(a.x+dx*size,a.y)||!walkable(a.x,a.y+dy*size)))continue;

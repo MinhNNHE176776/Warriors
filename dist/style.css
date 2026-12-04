@@ -15,7 +15,7 @@
 @media(max-width:680px){nav{gap:3px}nav button{width:28px;height:28px;font-size:16px}.brand{font-size:19px;letter-spacing:3px}.brand small{font-size:7px;letter-spacing:1px}.camp-grid{grid-template-columns:1fr}.camp-map-place{padding:8px}.camp-map-place strong{font-size:12px}.camp-map-place small{font-size:9px}.map-legend{flex-wrap:wrap;gap:10px;font-size:10px}.map-legend button{font-size:10px}.place-art{height:235px}.place-rig-controls{gap:7px}.place-rig-controls button{font-size:10px;padding:7px}.camp-stock{font-size:10px;gap:10px}.place-actions .option,.place-actions .primary{font-size:11px;padding:9px 10px}.modal-card.camp-map-card,.modal-card.place-card{padding:24px 18px}.map-note{font-size:10px!important}}
 /* Phone HUD reserves separate lanes for status, quest and touch controls. */
 @media(max-width:680px){
- .quest{top:202px;left:16px;right:16px;width:auto;padding:10px 12px}
+ .quest{top:212px;left:16px;right:16px;width:auto;padding:10px 12px}
  .quest h3{font-size:19px;line-height:1.15;margin:5px 0}
  .quest p{font-size:14px;line-height:1.4;margin:5px 0}
  .questprogress{font-size:13px;line-height:1.4}
