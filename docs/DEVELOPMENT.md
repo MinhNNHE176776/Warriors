@@ -21,4 +21,4 @@ The original Site remains separate from GitHub. The retained .openai/hosting.jso
 This is a noncommercial Warriors fan project, not an official game. Do not assume upstream MIT tooling licenses also license the Warriors IP or all artwork. Read THIRD_PARTY_NOTICES.md before public release.
 
 ## GitHub clone
-After repository publication, clone `MinhNNHE176776/warriors-forest`, run `npm ci`, then `npm run dev`. The main branch is the imported baseline; use feature branches/pull requests for later iterations. No branch protection, collaborator invitation, paid service or public publishing is enabled by this import.
+After repository publication, clone `MinhNNHE176776/Warriors`, run `npm ci`, then `npm run dev`. The main branch is the imported baseline; use feature branches/pull requests for later iterations. No branch protection, collaborator invitation, paid service or public publishing is enabled by this import.

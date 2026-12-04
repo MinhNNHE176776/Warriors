@@ -19,3 +19,6 @@ User requested story structures and rigs for structures/characters/map plus cohe
 
 ## GitHub development checkout
 This is the GitHub-ready copy of the full existing game. Root instructions and skill routing are now repository-relative; older /workspace references above describe the original Cloud machine. The user requested importing all completed work into MinhNNHE176776's GitHub for future development and confirmed continuation after connecting GitHub. Default chosen visibility is private. See docs/GITHUB_IMPORT.md and docs/DEVELOPMENT.md. The original Sites checkout is separate; this task does not replace its remotes or change the live game's audience.
+
+## Confirmed GitHub destination
+User created and explicitly supplied https://github.com/MinhNNHE176776/Warriors . It is empty and public, with confirmed push/admin permission. Import there without changing visibility. Prepared source commit 4055871 preserves all earlier game history; original Sites checkout remains separate.

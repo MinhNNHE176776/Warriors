@@ -54,3 +54,6 @@ Bản Canvas đang phát hành được dựng bằng Sites và hướng dẫn C
 - GitHub: authenticated login verified as MinhNNHE176776. CLI is used for repository creation and bulk Git push because those operations are not exposed by the connector's available tools; normal account authentication is used, no credentials written to source.
 - Prepared a separate full-history checkout, npm development commands/lockfile, CI and portable instruction paths. Original Sites checkout remains intact.
 - Re-ran syntax/game tests and reviewed tracked files/history for common credential patterns. Prior browser QA limitations remain unchanged.
+
+## Confirmed GitHub import target
+GitHub connector verified MinhNNHE176776/Warriors, empty/public with push permission. User explicitly supplied this repository after creation; update destination docs and import the prepared full history without changing its audience.
