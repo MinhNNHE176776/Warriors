@@ -57,3 +57,11 @@ Bản Canvas đang phát hành được dựng bằng Sites và hướng dẫn C
 
 ## Confirmed GitHub import target
 GitHub connector verified MinhNNHE176776/Warriors, empty/public with push permission. User explicitly supplied this repository after creation; update destination docs and import the prepared full history without changing its audience.
+
+## 2026-12-04 — Walk-in camp, ground anchors and climbable terrain
+- **Applied skill-router (Codex adapter)** before implementation; selected asset-spec for updated geometry/asset contracts and Sites for updating the existing hosted game. This remains instruction-driven routing, not native Claude hooks.
+- **Applied Game Studios asset-spec, level:thunderclan-camp, solo.** Read original SKILL.md, project config, minimal brief Label, level brief, existing spec/manifest and technical-preference fallback. Updated ASSET-013/016–020 in place; added ASSET-021 den interior atlas and ASSET-022 textured climbable surfaces. User explicitly authorized the structures/rig/elevation changes; continued within that scope without renewed approval. art-director and technical-artist skipped in solo mode; no independent specialist validation claimed. No subagents.
+- **Applied Cloud runtime** for environment status, workspace/preview guidance. **Applied Sites** for managed-preview attempt, preserving original Site identity/audience and publication workflow. Preview failed after an evidenced developer-server compatibility repair; browser testing remains unverified.
+- **Used image_gen tool**, not a Game Studios skill: generated six den interiors against existing camp art. Integrated runtime WebP with source PNG retained.
+- Read bug-triage and asset-audit while selecting the route; **did not apply them** (backlog triage and format/naming compliance do not perform this requested geometry fix). Installed skills are not counted as applied.
+- Concrete implementation: real doorway/room movement, no whole-building fade, ground crop metadata, support-foot correction, root/crown rig markers, shared elevation for stone steps/ridge/camera/picking/routes, map climb routes, regression checks and render evidence. See production/qa/walkable-camp-2026-12-04.md.

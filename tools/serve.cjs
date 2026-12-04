@@ -1,7 +1,8 @@
 'use strict';
 // Standalone developer server. Not used by Sites production hosting.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
-const root=path.resolve(__dirname,'../dist'),port=Number(process.env.PORT||3000);
+const args=process.argv.slice(2),option=name=>{const i=args.indexOf(name);return i>=0?args[i+1]:undefined};
+const root=path.resolve(__dirname,'../dist'),port=Number(option('--port')||process.env.PORT||3000),host=option('--host')||'0.0.0.0';
 if(!Number.isInteger(port)||port<1||port>65535)throw new Error('PORT must be an integer from 1 to 65535');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.webp':'image/webp','.gif':'image/gif','.svg':'image/svg+xml','.ico':'image/x-icon'};
 const server=http.createServer((req,res)=>{
@@ -15,4 +16,4 @@ const server=http.createServer((req,res)=>{
  });
 });
 server.on('error',error=>{console.error(error.message);process.exitCode=1});
-server.listen(port,'0.0.0.0',()=>console.log(`Warriors development server: http://localhost:${port}`));
+server.listen(port,host,()=>console.log(`Warriors development server: http://localhost:${port}`));

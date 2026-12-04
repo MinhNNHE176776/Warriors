@@ -22,3 +22,6 @@ This is the GitHub-ready copy of the full existing game. Root instructions and s
 
 ## Confirmed GitHub destination
 User created and explicitly supplied https://github.com/MinhNNHE176776/Warriors . It is empty and public, with confirmed push/admin permission. Import there without changing visibility. Prepared source commit 4055871 preserves all earlier game history; original Sites checkout remains separate.
+
+## Latest — walkable shelters and elevated terrain (2026-12-04)
+Primary development checkout `/workspace/github-export/warriors-forest`, origin MinhNNHE176776/Warriors. Enlarged physical rooms/door corridors, no whole-prop opacity, six new den interior textures, calibrated opaque atlas ground contact, grounded support feet, tree root/crown rig, real ten-step Highrock summit (280) and ridge/south ramp (165). Height is shared by actors, shadows, camera, click picking, cliff checks and A*. M has summit route buttons; WASD enters/exits without a modal; E uses services inside. Old blocked saves migrate safely. Regression suite and renderer evidence expanded; managed preview relay still fails after fixing dev server argument handling. Browser playtest unverified. Skills: router, asset-spec solo, Cloud runtime, Sites; image_gen is a tool. No subagents or Claude hooks. See latest QA/spec/usage notes.

@@ -34,3 +34,11 @@ Source: design/assets/specs/anthro-cast-assets.md
 | ASSET-020 | Painted map, camp actions, A* routes | game.js + world-art.js | Integrated |
 
 Original PNGs are retained at assets/environment-sources; runtime WebP versions preserve alpha and dimensions. Solo author inspection and automated checks completed; browser UI verification is separate and is not implied by these statuses.
+
+## Walk-in camp and climbable terrain
+| ID | Asset | Runtime format | Status |
+| --- | --- | --- | --- |
+| ASSET-021 | Six painted den interiors | den-interiors.webp, 1536 × 1024, 3 × 2 | Integrated; browser QA unverified |
+| ASSET-022 | Highrock stairs/summit and forest ridge/ramp | Textured Canvas surfaces sharing collision geometry | Movement/render checks passed; browser QA unverified |
+
+ASSET-013 and ASSET-016–020 updated in place for planted feet, calibrated atlas ground contact, enlarged physical interiors, canopy section views, elevation-aware rendering, map and routes. See camp-world-assets.md for dimensions and movement rules. No art bible budget or independent art/technical review is claimed.

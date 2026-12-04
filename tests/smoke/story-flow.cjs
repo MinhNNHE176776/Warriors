@@ -37,4 +37,39 @@ player.x=1110;player.y=890;openCampMap();openPlaceCard('medicine');activePlace.r
 routeToPlace('elders');let destination=WarriorWorld.find('elders').entry;for(let k=0;k<650&&navPath.length;k++)step(.04);check(Math.hypot(player.x-destination.x,player.y-destination.y)<22,'Physical auto-route reaches entrance');
 for(const state of Object.keys(WarriorArt.states)){const pts=WarriorPaint.rigPoints('Firepaw',state,1,{phase:.5});check(Object.values(pts).every(v=>v.every(Number.isFinite)),'Finite real rig points: '+state);check(pts.root[0]===0&&pts.root[1]===0,'Ground root anchored: '+state)}
 for(const name of Object.keys(WarriorArt.models))for(const state of Object.keys(WarriorArt.states))for(const phase of [0,.2,.5,.8,1])WarriorArt.draw(draw,200,300,1,name,state,2,{phase});
-`,context);console.log('PASS: story completion, save/resume, jump/landing, run/stalk, pause freeze, action locking, timed hunting contact, combat, recoil, jump evasion and painted cast/life stages, camp collisions/routes/actions/persistence, no repeated stock/XP, guard damage and rig inspection.');
+// Physical entrances: walk through the threshold, traverse the room and walk back out.
+startGame();player.stage=1;
+for(const s of WarriorWorld.structures.filter(s=>s.door)){
+ player.x=s.entry.x;player.y=s.entry.y;keys={w:true};advance(35);keys={};
+ check(WarriorWorld.inside(player.x,player.y)?.id===s.id,'Walk inside '+s.id);
+ check(!paused&&playing,'Entering never opens a modal '+s.id);
+ check(WarriorWorld.canUse(s,player),'Interior actions available '+s.id);
+ const before={x:player.x,y:player.y};movePlayer(s.room.x+s.room.rx+10,s.room.y);
+ check(player.x<s.room.x+s.room.rx,'Cannot cross side wall '+s.id);
+ player.x=before.x;player.y=before.y;keys={s:true};advance(35);keys={};
+ check(!WarriorWorld.inside(player.x,player.y),'Walk outside '+s.id);
+}
+let gate=WarriorWorld.find('entrance');player.x=gate.entry.x;player.y=gate.entry.y;keys={w:true};advance(70);keys={};check(player.y<gate.room.y-gate.room.ry,'Walk through both ends of gorse tunnel');
+// Full locomotion over the stair geometry and the actual ramp, including round trip.
+for(const [label,start,goal,height]of [
+ ['Highrock',{x:710,y:395},{x:1120,y:375},280],
+ ['ridge',{x:2080,y:800},{x:2080,y:400},165]
+]){
+ player.x=start.x;player.y=start.y;routeTo(goal,label);check(navPath.length>0,'Climb route '+label);
+ for(let i=0;i<1500&&navPath.length;i++)step(.04);
+ check(Math.hypot(player.x-goal.x,player.y-goal.y)<22,'Reach summit '+label);
+ check(WarriorWorld.heightAt(player.x,player.y)===height,'Summit height '+label);
+ const z=WarriorWorld.heightAt(player.x,player.y);jump();advance(10);check(WarriorWorld.heightAt(player.x,player.y)===z,'Jump preserves support '+label);advance();
+ check(!action,'Land on summit '+label);save();startGame(true);check(WarriorWorld.heightAt(player.x,player.y)===height,'Resume at summit '+label);
+ routeTo(start,label+' descent');for(let i=0;i<1500&&navPath.length;i++)step(.04);
+ check(Math.hypot(player.x-start.x,player.y-start.y)<22,'Descend '+label);
+ check(WarriorWorld.heightAt(player.x,player.y)===0,'Return to ground '+label);
+}
+check(!WarriorWorld.canTraverse({x:1120,y:300},{x:1120,y:350}),'Cannot climb vertical cliff');
+check(!WarriorWorld.canTraverse({x:1120,y:375},{x:1300,y:375}),'Cannot step into air off summit');
+for(const name of ['Rusty','Firepaw','Fireheart','Firestar','Graypaw','Bluestar','Yellowfang','Sandstorm','Tigerclaw'])for(const state of ['idle','walk','run','stalk','attack','hurt'])for(const phase of [0,.2,.5,.8,1]){
+ const q=WarriorPaint.rigPoints(name,state,0,{phase});check(Math.abs(Math.max(q.footL[1],q.footR[1]))<.001,'Support foot touches floor '+name+' '+state);
+}
+// Old saves in newly enlarged walls are moved to the closest safe ground.
+player.x=WarriorWorld.find('medicine').room.x+WarriorWorld.find('medicine').room.rx;player.y=WarriorWorld.find('medicine').room.y;save();startGame(true);check(canMove(player.x,player.y),'Repair old blocked save');
+`,context);console.log('PASS: story completion, save/resume, jump/landing, run/stalk, pause freeze, action locking, timed hunting contact, combat, recoil, jump evasion and painted cast/life stages, camp collisions/routes/actions/persistence, no repeated stock/XP, guard damage rig inspection, walk-in interiors, two-ended tunnel, stair/ramp ascent and descent, cliff guards, elevated jump/save/resume, planted feet and old-save migration.');

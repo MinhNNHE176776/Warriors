@@ -13,3 +13,8 @@ Rig: static rock/log body, independently swaying foliage/canopy layers, hanging 
 Actions: heal/donate herbs at medicine den, recover stamina at apprentice nest, training with limited guard charges at warrior den, one-time nursery/elder care, deposit/eat fresh-kill, gather clan at Highrock and route toward the hunt from the gorse entrance. Save camp stocks, visits and reward guards in localStorage without losing the existing story.
 
 Navigation: bounded collision-safe path finding to structure approaches; visible walking route, never a teleport. Map markers/list for each place; player retains keyboard/touch control. No new campaign or large interior level is claimed.
+
+## Superseding walk-in revision
+Shelters now have traversable floors in the same world, enlarged doorways and side/back walls. Moving through the doorway exposes the roof section; E is optional for service actions and never required to enter. Gorse is open at both ends. Whole-prop fading is removed; foreground foliage uses a local visibility section, trees keep their trunk/root layer.
+
+Highrock has a western ten-step approach to a z=280 summit, and a northeastern ridge has a south ramp to z=165. Rendered stone surfaces, actor support, collision and route checks share the same geometry. Map buttons route to each summit. Existing campaign and save data are preserved; saves inside newly enlarged walls move to the nearest safe ground. This replaces the earlier flat-landmark-only scope above.
