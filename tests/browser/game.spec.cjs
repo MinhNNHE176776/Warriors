@@ -64,7 +64,8 @@ test('phone framing, pointer movement, touch jump and camp map',async({page},inf
  const start=await page.evaluate(()=>player.x),box=await page.locator('[data-key="d"]').boundingBox();
  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await expect.poll(()=>page.evaluate(()=>player.x)).toBeGreaterThan(start+25);await page.mouse.up();
  await page.locator('#touchJump').tap();await expect.poll(()=>page.evaluate(()=>action?.kind||null)).toBe('jump');await expect.poll(()=>page.evaluate(()=>action===null)).toBe(true);
- await snap(page,info,'phone-world');await page.locator('#campMap').tap();await expect(page.locator('#bigmap')).toBeVisible();
+ const playerBox=await page.locator('.player').boundingBox(),questBox=await page.locator('.quest').boundingBox();expect(questBox.y).toBeGreaterThan(playerBox.y+playerBox.height+5);await expect(page.locator('.bottom')).toBeHidden();
+ await snap(page,info,'phone-world');await page.locator('#campMap').tap();await expect(page.locator('#toast')).not.toHaveClass(/show/);await expect(page.locator('#bigmap')).toBeVisible();
  const viewport=page.viewportSize(),modal=await page.locator('.modal-card').boundingBox();expect(modal.width).toBeLessThanOrEqual(viewport.width);
- await snap(page,info,'phone-map');await page.locator('#closemodal').tap();
+ await snap(page,info,'phone-map');await page.locator('#climbHighrock').tap();await expect(page.locator('#modal')).toBeHidden();await expect.poll(()=>page.evaluate(()=>navPath.length)).toBeGreaterThan(0);
 });
