@@ -22,13 +22,13 @@ test('boot, dialogue and world art load',async({page},info)=>{
 test('walk through seven intact entrances and use interior services',async({page},info)=>{
  for(const id of ['highrock','medicine','nursery','warriors','apprentices','elders','entrance'])await test.step(id,async()=>{
   await place(page,id);await snap(page,info,id+'-outside');
-  await page.evaluate(()=>{window.walkProbe={active:true,x:player.x,y:player.y,maxStep:0,samples:0};const sample=()=>{const p=window.walkProbe;if(!p.active)return;p.maxStep=Math.max(p.maxStep,Math.hypot(player.x-p.x,player.y-p.y));p.x=player.x;p.y=player.y;p.samples++;requestAnimationFrame(sample)};requestAnimationFrame(sample)});
+  await page.evaluate(()=>{window.walkProbe={active:true,x:player.x,y:player.y,time:gameTime,maxSpeed:0,samples:0};const sample=()=>{const p=window.walkProbe;if(!p.active)return;const dt=gameTime-p.time,d=Math.hypot(player.x-p.x,player.y-p.y);if(d>0)p.maxSpeed=Math.max(p.maxSpeed,d/Math.max(dt,.000001));p.x=player.x;p.y=player.y;p.time=gameTime;p.samples++;requestAnimationFrame(sample)};requestAnimationFrame(sample)});
   await page.keyboard.down('w');await expect.poll(()=>page.evaluate(()=>WarriorWorld.inside(player.x,player.y)?.id||null)).toBe(id);await page.keyboard.up('w');
   await expect.poll(()=>page.evaluate(()=>Math.abs(cam.x-WarriorWorld.inside(player.x,player.y).room.x))).toBeLessThan(8);
   expect(await page.evaluate(()=>playing&&!paused)).toBe(true);
-  const movement=await page.evaluate(()=>{window.walkProbe.active=false;return{maxStep:window.walkProbe.maxStep,samples:window.walkProbe.samples}});
-  // Walking is 175 world px/s, with a .04s simulation cap: <=7 px per frame.
-  expect(movement.samples).toBeGreaterThan(3);expect(movement.maxStep,'Continuous walking through the doorway, no teleport').toBeLessThanOrEqual(7.01);
+  const movement=await page.evaluate(()=>{window.walkProbe.active=false;return{maxSpeed:window.walkProbe.maxSpeed,samples:window.walkProbe.samples}});
+  // Measure world distance against elapsed simulation time, including catch-up steps.
+  expect(movement.samples).toBeGreaterThan(3);expect(movement.maxSpeed,'Continuous walking through the doorway, no teleport').toBeLessThanOrEqual(175.01);
   await snap(page,info,id+'-inside');
   await page.keyboard.press('e');await expect(page.locator('#modal')).toBeVisible();await expect(page.locator('#modalcontent h2')).toHaveText(await page.evaluate(id=>WarriorWorld.find(id).name,id));
   if(id==='medicine'){await page.locator('#placeTalk').click();await expect(page.locator('#speakername')).toHaveText('Yellowfang');await page.locator('#nextdialog').click();await page.locator('#nextdialog').click()}else await page.locator('#closemodal').click();

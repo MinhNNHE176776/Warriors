@@ -78,7 +78,10 @@ const room=WarriorWorld.inside(player.x,player.y),focus=room?{x:room.room.x,y:ro
 function movePlayer(x,y){const from={x:player.x,y:player.y};if(canMove(x,y)&&WarriorWorld.canTraverse(from,{x,y})){player.x=x;player.y=y}else if(canMove(x,player.y)&&WarriorWorld.canTraverse(from,{x,y:player.y})){player.x=x}else if(canMove(player.x,y)&&WarriorWorld.canTraverse(from,{x:player.x,y})){player.y=y}}
 function canMove(x,y){return x>180&&x<WarriorWorld.width-180&&y>280&&y<WarriorWorld.height-180&&!WarriorWorld.collides(x,y)&&!treeBlocks(x,y)}
 function respawn(){player.hp=100;player.energy=100;Object.assign(player,SPAWN);enemy={...BORDER,hp:100,cool:1};enemyAttack=null;action=null;toast('Graypaw đưa bạn về trại. Hồi phục rồi thử lại bài kiểm tra!');save()}
-function loop(t){if(!WarriorPaint.ready()||!WarriorWorld.ready()){requestAnimationFrame(loop);return}let dt=Math.min((t-previous)/1000||0,.04);previous=t;uiClock+=dt;if(!paused||gallery)clock+=dt;step(dt);if(paused){if(gallery)renderGallery();else renderPlacePreview()}else render();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function loop(t){if(!WarriorPaint.ready()||!WarriorWorld.ready()){previous=t;requestAnimationFrame(loop);return}const dt=Math.max(0,Math.min((t-previous)/1000||0,.1));previous=t;uiClock+=dt;if(!paused||gallery)clock+=dt;
+// Catch up ordinary delayed frames in <=20ms simulation steps, with bounded work.
+for(let remaining=dt;remaining>1e-6;){const slice=Math.min(.02,remaining);step(slice);remaining-=slice}
+if(paused){if(gallery)renderGallery();else renderPlacePreview()}else render();requestAnimationFrame(loop)}requestAnimationFrame(loop);
 
 function distance(p){return Math.hypot(p.x-player.x,p.y-player.y,WarriorWorld.heightAt(p.x,p.y)-WarriorWorld.heightAt(player.x,player.y))}
 function save(){if(!playing)return;try{localStorage.setItem(SAVE,JSON.stringify({worldRevision:WarriorWorld.revision,player,prey:prey.map(p=>p.alive),herbs:herbs.map(p=>p.taken),enemy,camp:campState}));}catch(e){}}

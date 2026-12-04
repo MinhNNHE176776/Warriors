@@ -10,7 +10,7 @@ test('compare released and optimized PC frame costs',async({browser},info)=>{
   const scenes=[];
   for(const [name,x,y,runningState]of [['camp-walk',2800,2500,false],['forest-run',5000,3200,true],['camera-pan',5350,3600,true]]){
    await page.evaluate(({x,y,runningState})=>{Object.assign(player,{x,y});keys={};target=null;navPath=[];cam={x,y:y-125};window.perfScene={runningState};if(!window.perfOriginalStep){window.perfOriginalStep=step;step=dt=>{window.perfOriginalStep(dt);moving=true;running=window.perfScene.runningState}}}, {x,y,runningState});
-   // Warm the same scene for two seconds; cold-cache timing is recorded separately below.
+   // Warm each scene for two seconds before collecting completed frame intervals.
    const data=await page.evaluate(async name=>{
     const warmStart=performance.now();await new Promise(resolve=>{function warm(){if(performance.now()-warmStart>=2000)resolve();else requestAnimationFrame(warm)}requestAnimationFrame(warm)});
     const intervals=[],costs=[];let last=performance.now(),original=render,index=0;
