@@ -31,3 +31,10 @@ Bản Canvas đang phát hành được dựng bằng Sites và hướng dẫn C
 - **cloud-environment-runtime / cloud-desktop**: xem trạng thái/hướng dẫn QA. Managed preview lỗi relay; trình duyệt từ chối file:// nên không thử vượt chính sách. Xuất artwork bằng Canvas trong Node để kiểm tra hình, không gán nó là screenshot hoặc browser playtest.
 - **Không tính là đã chạy**: art-bible chỉ được đọc khi routing; không hoàn tất workflow đó. smoke-check không được chạy đầy đủ vì chưa có xác nhận/quan sát trình duyệt. Không có subagent được khởi chạy.
 - Kết quả chính: nhân vật biped có tóc/markings/trang phục riêng, gameplay animation gắn input và thời điểm contact; workshop xem cả dàn cast, phát/dừng và scrub; thêm nhảy/rình săn thực; giữ luồng chương I và lưu/tải.
+
+## 2026-12-04 — latest reference: soft painted fur and four life stages
+- **skill-router + asset-spec (solo)**: route the user's new reference into an update of the brief/spec rather than treating the previous vector treatment as final. Current spec: `design/assets/specs/painted-evolution-assets.md`; earlier interpretation explicitly marked superseded.
+- **image_gen** (tool, not a skill): generated a four-age orange-tabby atlas, cleaned its transparent background in a second call, then generated a coherent five-character supporting cast. Actual generated PNG assets are included in `dist/assets/`, not just displayed in chat.
+- **Implementation**: new `painted-art.js` runtime segments the atlases into articulated parts; four hero forms selectable in the workshop, all eight motion states supported; story remains the Firepaw chapter. No automatic aging/four-campaign claim.
+- **sites:sites**: same owner-private Site, push exact updated source, package and deploy as next version.
+- Actual Canvas artwork exports were inspected. Node tests cover all painted models and four hero stages. Browser verification limitations remain as previously recorded; exports are not screenshots or a human playtest.

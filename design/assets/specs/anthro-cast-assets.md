@@ -1,3 +1,5 @@
+> SUPERSEDED RENDERING NOTE: the latest soft-fur evolution reference replaces the vector/costume descriptions below. Current asset specs are `painted-evolution-assets.md`. Retain this file as the initial interpretation history; do not implement its clothing/vector rules in new artwork.
+
 # Asset Specs — Character: Anthropomorphic cast
 
 > Art direction: design/game-brief.md (Label) — no art bible
