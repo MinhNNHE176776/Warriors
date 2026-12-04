@@ -1,7 +1,9 @@
 name: Game checks
 on:
   push:
+    paths-ignore: ['production/**', 'design/**', 'docs/**', '**/*.md']
   pull_request:
+    paths-ignore: ['production/**', 'design/**', 'docs/**', '**/*.md']
 permissions:
   contents: read
 jobs:
@@ -18,5 +20,30 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Check JavaScript syntax
         run: npm run check
-      - name: Check story, actions, camp and persistence
+      - name: Check story, camp, persistence and actual sprite pixels
         run: npm test
+
+  browser:
+    needs: game
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Install Chromium on the CI runner
+        run: npx playwright install --with-deps chromium
+      - name: Exercise desktop and phone UI
+        run: npm run test:browser
+      - name: Preserve browser screenshots, traces and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-qa
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7
