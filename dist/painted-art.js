@@ -52,7 +52,7 @@ function triangle(ctx,m,src,dst){
  const x=Math.min(a[0],b[0],c[0]),y=Math.min(a[1],b[1],c[1]),sw=Math.max(a[0],b[0],c[0])-x,sh=Math.max(a[1],b[1],c[1])-y;
  ctx.drawImage(m.img,m.col*m.cell,0,m.cell,m.img.height,0,0,m.cell,m.img.height);ctx.restore();
 }
-function draw(ctx,x,y,scale,name='Firepaw',state='idle',time=0,options={}){
+function drawRaw(ctx,x,y,scale,name='Firepaw',state='idle',time=0,options={}){
  const m=asset(name,options);if(!m?.ready)return vectorDraw(ctx,x,y,scale,name,state,time,options);
  m.cell=m.img.width/m.cols;const q=art.models[name]||art.models.Firepaw,p=art.sample(state,time,options.phase,q.tempo),unit=200/(m.base-15),f=options.face??1,edge=margins(m);
  ctx.save();ctx.translate(x,y);ctx.fillStyle='#142b2440';ctx.beginPath();ctx.ellipse(0,2,28*scale*m.scale*(1-p.lift/220),7*scale,0,0,7);ctx.fill();ctx.scale(scale*unit*m.scale*f,scale*unit*m.scale);ctx.translate(-m.cx,-m.base);
@@ -69,6 +69,15 @@ function draw(ctx,x,y,scale,name='Firepaw',state='idle',time=0,options={}){
  if(state==='attack'&&p.p>.28&&p.p<.62){ctx.save();ctx.globalAlpha=Math.sin((p.p-.28)/.34*Math.PI);ctx.strokeStyle='#f7d38d';ctx.lineWidth=5;for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(m.cx+100,m.shoulder+65,65+k*13,-1.1,.65);ctx.stroke()}ctx.restore()}
  ctx.restore();return p;
 }
+function draw(ctx,x,y,scale,name='Firepaw',state='idle',time=0,options={}){
+ const m=asset(name,options),cache=window.WarriorRasterCache;
+ if(!m?.ready||state==='idle'||options.debug||scale>1.3||!cache)return drawRaw(ctx,x,y,scale,name,state,time,options);
+ const model=art.models[name]||art.models.Firepaw,p=art.sample(state,time,options.phase,model.tempo),frames=32,frame=Math.min(frames-1,Math.floor(p.p*frames)),key='pose:'+m.cols+':'+m.col+':'+state+':'+frame;
+ const cv=cache.get(key,()=>{const cv=cache.canvas(ctx,384,560);if(!cv)return null;drawRaw(cv.getContext('2d'),192,500,1.5,name,state,0,{...options,face:1,phase:(frame+.5)/frames});return cv});
+ if(!cv)return drawRaw(ctx,x,y,scale,name,state,time,options);
+ ctx.save();ctx.translate(x,y);ctx.scale(scale/1.5*(options.face??1),scale/1.5);ctx.drawImage(cv,-192,-500);ctx.restore();return p;
+}
+
 function portrait(ctx,w,h,name,time=0,options={}){let m=asset(name,options);if(!m?.ready)return vectorPortrait(ctx,w,h,name,time);ctx.clearRect(0,0,w,h);let cell=m.img.width/m.cols,sx=m.col*cell+Math.max(0,m.cx-145),sy=0,sw=Math.min(285,cell-(m.cx-145)),sh=m.neck+22;ctx.save();ctx.beginPath();ctx.arc(w/2,h/2,Math.min(w,h)*.49,0,Math.PI*2);ctx.clip();ctx.fillStyle='#315746';ctx.fillRect(0,0,w,h);let z=Math.min(w/sw,h/sh);ctx.drawImage(m.img,sx,sy,sw,sh,(w-sw*z)/2,(h-sh*z)/2,sw*z,sh*z);ctx.restore()}
 
 function rigPoints(name,state,time,options={}){

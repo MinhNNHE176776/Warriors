@@ -54,6 +54,8 @@ jobs:
           name: browser-review
           path: |
             test-results/browser-results.json
+            test-results/browser-performance.json
+            test-results/browser-artifacts/**/performance-*.png
             test-results/browser-artifacts/**/camp-start.png
             test-results/browser-artifacts/**/medicine-outside.png
             test-results/browser-artifacts/**/medicine-inside.png

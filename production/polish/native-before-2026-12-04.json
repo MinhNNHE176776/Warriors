@@ -1,0 +1,83 @@
+{
+  "kind": "native Canvas CPU; not browser FPS",
+  "scenes": [
+    {
+      "name": "camp-idle",
+      "meanMs": 26.076498433333335,
+      "p50Ms": 25.454109000000244,
+      "p95Ms": 33.20528699999977,
+      "perFrameMs": {
+        "terrain": 5.384836500000014,
+        "meadow": 0.1399023333332631,
+        "tree": 1.9484367666665245,
+        "grass": 10.943065766666193,
+        "prop": 0.052061866666614755,
+        "characters": 0.06724613333334067,
+        "atmosphere": 0.39143193333331205,
+        "map": 5.487673866666637
+      },
+      "callsPerFrame": {
+        "terrain": 1,
+        "meadow": 1,
+        "tree": 332,
+        "grass": 373,
+        "prop": 8,
+        "characters": 2,
+        "atmosphere": 1,
+        "map": 1
+      }
+    },
+    {
+      "name": "camp-walk",
+      "meanMs": 33.74212609999999,
+      "p50Ms": 32.85651299999972,
+      "p95Ms": 39.77553399999988,
+      "perFrameMs": {
+        "terrain": 5.741643600000028,
+        "meadow": 0.1041866333333625,
+        "tree": 1.8710374333343376,
+        "grass": 10.063453433332294,
+        "prop": 0.05130410000001575,
+        "characters": 8.302115633333461,
+        "atmosphere": 0.4197364666666241,
+        "map": 5.663664299999982
+      },
+      "callsPerFrame": {
+        "terrain": 1,
+        "meadow": 1,
+        "tree": 332,
+        "grass": 373,
+        "prop": 8,
+        "characters": 2,
+        "atmosphere": 1,
+        "map": 1
+      }
+    },
+    {
+      "name": "forest-run",
+      "meanMs": 47.84561479999999,
+      "p50Ms": 47.491485999999895,
+      "p95Ms": 56.53168800000003,
+      "perFrameMs": {
+        "terrain": 5.369560566666648,
+        "meadow": 0.12583580000006503,
+        "tree": 0.6156420666678363,
+        "grass": 17.32336370000133,
+        "prop": 0.033704833333316246,
+        "characters": 16.512646733333348,
+        "atmosphere": 0.2963321666666464,
+        "map": 5.691391366666691
+      },
+      "callsPerFrame": {
+        "terrain": 1,
+        "meadow": 1,
+        "tree": 332,
+        "grass": 622,
+        "prop": 8,
+        "characters": 2,
+        "atmosphere": 1,
+        "map": 1
+      }
+    }
+  ]
+}
