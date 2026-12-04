@@ -30,7 +30,7 @@ test('walk through seven intact entrances and use interior services',async({page
   const after=await page.evaluate(()=>({x:player.x,y:player.y}));expect(Math.hypot(after.x-before.x,after.y-before.y)).toBeLessThan(280);
   await snap(page,info,id+'-inside');
   await page.keyboard.press('e');await expect(page.locator('#modal')).toBeVisible();await expect(page.locator('#modalcontent h2')).toHaveText(await page.evaluate(id=>WarriorWorld.find(id).name,id));
-  await page.locator('#closemodal').click();
+  if(id==='medicine'){await page.locator('#placeTalk').click();await expect(page.locator('#speakername')).toHaveText('Yellowfang');await page.locator('#nextdialog').click();await page.locator('#nextdialog').click()}else await page.locator('#closemodal').click();
   await page.keyboard.down('s');await expect.poll(()=>page.evaluate(()=>WarriorWorld.inside(player.x,player.y)?.id||null)).toBe(null);await page.keyboard.up('s');
   expect(await page.evaluate(()=>playing&&!paused)).toBe(true);
  });

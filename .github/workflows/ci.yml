@@ -47,3 +47,21 @@ jobs:
             test-results/
             playwright-report/
           retention-days: 7
+      - name: Preserve compact visual review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-review
+          path: |
+            test-results/browser-results.json
+            test-results/browser-artifacts/**/camp-start.png
+            test-results/browser-artifacts/**/medicine-outside.png
+            test-results/browser-artifacts/**/medicine-inside.png
+            test-results/browser-artifacts/**/highrock-summit.png
+            test-results/browser-artifacts/**/forest-ridge-summit.png
+            test-results/browser-artifacts/**/phone-world.png
+            test-results/browser-artifacts/**/phone-map.png
+            test-results/browser-artifacts/**/character-workshop.png
+            test-results/browser-artifacts/**/test-failed-1.png
+            test-results/browser-artifacts/**/error-context.md
+          retention-days: 7
