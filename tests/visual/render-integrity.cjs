@@ -16,10 +16,10 @@ function components(data,w,h){
  const env={window:{}};vm.createContext(env);for(const f of ['characters.js','painted-art.js','world-art.js'])vm.runInContext(fs.readFileSync(path.join(root,'dist',f),'utf8'),env);
  const A=env.window.WarriorArt,P=env.window.WarriorPaint,W=env.window.WarriorWorld;
  const load=name=>loadImage(path.join(root,'dist/assets',name));
- P.setAssets(await load('fire-evolution-clean.png'),await load('forest-cast-clean.png'));
+ P.setAssets(await load('fire-evolution-clean.png'),await load('forest-cast-clean.png'),await load('origin-cast-clean.png'));
  const images=await Promise.all(['forest-ground.webp','camp-structures.webp','forest-flora.webp','den-interiors.webp','forest-outcrop.webp','ground-moss.webp','ground-earth.webp','ground-water.webp'].map(load));W.setAssets(...images);
  const canvas=createCanvas(300,340),ctx=canvas.getContext('2d');let worst=1,worstPose='';
- for(const name of ['Rusty','Firepaw','Fireheart','Firestar','Graypaw','Bluestar','Yellowfang','Sandstorm','Tigerclaw'])for(const state of Object.keys(A.states))for(const phase of [.15,.35,.5,.7,.9]){
+ for(const name of ['Rusty','Firepaw','Fireheart','Firestar','Graypaw','Bluestar','Yellowfang','Sandstorm','Tigerclaw','Smudge','Lionheart','Longtail','Ravenpaw','Dustpaw','Spottedleaf'])for(const state of Object.keys(A.states))for(const phase of [.15,.35,.5,.7,.9]){
   ctx.clearRect(0,0,300,340);A.draw(ctx,145,300,.9,name,state,0,{phase});const result=components(ctx.getImageData(0,0,300,340).data,300,340);
   assert(result.total>1500,`Missing painted body: ${name}/${state}/${phase}`);
   if(result.ratio<worst){worst=result.ratio;worstPose=`${name}/${state}/${phase}`}

@@ -59,3 +59,16 @@ ASSET-017 and ASSET-024 revised with new original glade atlas/materials (same ru
 | ID | Asset | Format | Status |
 | --- | --- | --- | --- |
 | ASSET-025 | Layered meadow, soft sunlight, low mist and fireflies | Canvas, using ASSET-017 sprites | Integrated; see camp-world-assets.md and release QA |
+
+## Origin cast — original painted atlas
+
+| ID | Asset | Format | Status |
+| --- | --- | --- | --- |
+| ASSET-026 | Smudge | RGBA atlas col0 | Integrated; see origin QA |
+| ASSET-027 | Lionheart | RGBA atlas col1 | Integrated; see origin QA |
+| ASSET-028 | Longtail | RGBA atlas col2 | Integrated; see origin QA |
+| ASSET-029 | Ravenpaw | RGBA atlas col3 | Integrated; see origin QA |
+| ASSET-030 | Dustpaw | RGBA atlas col4 | Integrated; see origin QA |
+| ASSET-031 | Spottedleaf | RGBA atlas col5 | Integrated; see origin QA |
+
+Spec: design/assets/specs/origin-cast-assets.md. ASSET-013/019 updated in place for rigid arms and actual joint inspection. Highest assigned ID031; historical entries remain, no duplicates created.

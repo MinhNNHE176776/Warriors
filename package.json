@@ -9,8 +9,8 @@
   "scripts": {
     "dev": "node tools/serve.cjs",
     "start": "node tools/serve.cjs",
-    "check": "node --check dist/characters.js && node --check dist/painted-art.js && node --check dist/world-art.js && node --check dist/game.js && node --check tools/serve.cjs",
-    "test": "node tests/smoke/story-flow.cjs && node tests/visual/render-integrity.cjs",
+    "check": "node --check dist/characters.js && node --check dist/painted-art.js && node --check dist/world-art.js && node --check dist/origin-story.js && node --check dist/game.js && node --check tools/serve.cjs",
+    "test": "node tests/smoke/story-flow.cjs && node tests/smoke/origin-flow.cjs && node tests/visual/render-integrity.cjs && node tests/visual/arm-contract.cjs",
     "test:logic": "node tests/smoke/story-flow.cjs",
     "test:visual": "node tests/visual/render-integrity.cjs",
     "prepare:characters": "node tools/prepare-character-atlases.cjs",

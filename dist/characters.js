@@ -10,7 +10,15 @@ const models={
  Sandstorm:{name:'Sandstorm',title:'Nhanh như gió, sắc như cát',trait:'Kiêu hãnh · Nhanh nhẹn · Quyết đoán',description:'Lông vàng nhạt, tóc vuốt cao, tàn nhang trên má và bộ lông vàng cát. Dáng đứng tự tin và ánh mắt sắc cho thấy cô luôn sẵn sàng vượt lên.',fur:'#e7c970',shadow:'#bf9550',light:'#fff0b1',hair:'#edce74',hairShadow:'#c69c50',eyes:'#65bc78',cloth:'#7e8060',clothShade:'#515c4a',accent:'#e7be7d',scarf:'#bb6850',build:.88,height:1.02,tempo:1.2,style:'quiff'},
  Tigerclaw:{name:'Tigerclaw',title:'Quyền lực ẩn sau những vết vằn',trait:'Tham vọng · Áp đảo · Khó lường',description:'Thân hình lớn, mái lông nâu dựng, vằn sâu trên trán và đôi mắt hổ phách nheo lại. Bờm lông dày, vằn đen đậm và thế đứng chúi tới tạo cảm giác đe doạ.',fur:'#ab7952',shadow:'#754a37',light:'#d3aa76',hair:'#563d35',hairShadow:'#352d2b',eyes:'#e6af3f',cloth:'#59463c',clothShade:'#342e2d',accent:'#ad845d',scarf:'#7a4937',build:1.25,height:1.08,tempo:.85,style:'crest',cloak:true}
 };
-const states={idle:{label:'Đứng nghỉ',duration:3},walk:{label:'Di chuyển',duration:1.1},run:{label:'Chạy',duration:.65},jump:{label:'Nhảy',duration:.8},stalk:{label:'Rình săn',duration:1.8},pounce:{label:'Vồ mồi',duration:.72},attack:{label:'Tấn công',duration:.62},hurt:{label:'Trúng đòn',duration:.38}};
+Object.assign(models,{
+ Smudge:{...models.Graypaw,name:'Smudge',title:'Người bạn bên hàng rào',trait:'Ấm áp · Thận trọng',description:'Mèo nhà đen trắng có vòng cổ đỏ, thân tròn và ánh mắt lo lắng cho người bạn Rusty.',tempo:.8,fur:'#373936',light:'#eee7d7',eyes:'#d7a341'},
+ Lionheart:{...models.Firepaw,name:'Lionheart',title:'Chiến binh dẫn đường',trait:'Điềm đạm · Bảo vệ',description:'Lông vàng, bờm dày, vai rộng và mắt xanh bình tĩnh. Dẫn người mới vào bộ tộc.',tempo:.85,build:1.2,fur:'#b78a38',light:'#f0d39a'},
+ Longtail:{...models.Tigerclaw,name:'Longtail',title:'Niềm kiêu hãnh của bộ tộc',trait:'Kiêu hãnh · Hoài nghi',description:'Tabby sáng màu, vằn đậm, dáng cao mảnh và chiếc đuôi rất dài. Cử chỉ sắc và tiết chế.',tempo:1.05,build:.86,fur:'#b6a78c',light:'#e9dfc8'},
+ Ravenpaw:{...models.Graypaw,name:'Ravenpaw',title:'Người giữ những điều chưa kể',trait:'Nhút nhát · Tinh mắt',description:'Lông đen với mảng ngực trắng, mắt xanh lớn và đôi tai hơi cụp. Hay dừng lại quan sát dấu mùi.',tempo:.9,build:.82,fur:'#282b2a',light:'#ddd8cb'},
+ Dustpaw:{...models.Tigerclaw,name:'Dustpaw',title:'Tập sự cứng đầu',trait:'Bướng bỉnh · Chăm chỉ',description:'Tabby nâu bụi, dáng chắc và đôi mắt hổ phách. Luôn tập lại một thế đánh cho đến khi đúng.',tempo:1.1,build:1.03,fur:'#82664c',light:'#c2a682'},
+ Spottedleaf:{...models.Sandstorm,name:'Spottedleaf',title:'Mùi lá thuốc dịu dàng',trait:'Dịu dàng · Tinh tế',description:'Mèo tam thể đen, cam, kem; nét mặt hiền và dáng bước nhẹ. Mèo chữa bệnh ở đầu hành trình.',tempo:.75,build:.88,fur:'#a36b40',light:'#eee3c6'}
+});
+const states={idle:{label:'Đứng nghỉ',duration:3},walk:{label:'Di chuyển',duration:1.1},run:{label:'Chạy',duration:.65},jump:{label:'Nhảy',duration:.8},stalk:{label:'Rình săn',duration:1.8},pounce:{label:'Vồ mồi',duration:.72},attack:{label:'Đánh phải · trái',duration:.85},hurt:{label:'Trúng đòn',duration:.38}};
 const mix=(a,b,t)=>a+(b-a)*t, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 function poly(ctx,points,fill,stroke=INK,lw=2.5){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}}
 function oval(ctx,x,y,rx,ry,fill,stroke=null,lw=2){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}}
@@ -19,11 +27,17 @@ function bone(ctx,a,b,w1,w2,fill){let dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(d
 function joint(a,angle,len){return[a[0]+Math.sin(angle)*len,a[1]+Math.cos(angle)*len]}
 function sample(state,time,phase,tempo=1){let p=phase===undefined?(time*tempo/(states[state]?.duration||1))%1:clamp(phase),wave=Math.sin(p*TAU),s={p,bob:Math.sin(time*2.6*tempo)*1.5,lean:0,lift:0,hip:0,legL:0,legR:0,kneeL:.08,kneeR:.08,armL:-.12,armR:.12,elbowL:.15,elbowR:-.15,head:0,tail:Math.sin(time*1.8*tempo)*.2,impact:0};
  if(state==='walk'){s.bob=-Math.abs(wave)*3;s.legL=wave*.55;s.legR=-wave*.55;s.kneeL=.12+Math.max(0,-wave)*.5;s.kneeR=.12+Math.max(0,wave)*.5;s.armL=-wave*.55;s.armR=wave*.55;s.lean=.05;}
- if(state==='run'){s.bob=-Math.abs(wave)*7;s.legL=wave*1.02;s.legR=-wave*1.02;s.kneeL=.25+Math.max(0,-wave)*1.3;s.kneeR=.25+Math.max(0,wave)*1.3;s.armL=-wave*1.15;s.armR=wave*1.15;s.elbowL=-.8;s.elbowR=-.8;s.lean=.22;s.tail=-.55;}
+ if(state==='run'){const stride=Math.sin(p*TAU),plant=Math.abs(stride);s.bob=-plant*10;s.legL=stride*1.18;s.legR=-stride*1.18;s.kneeL=.28+Math.max(0,-stride)*1.5;s.kneeR=.28+Math.max(0,stride)*1.5;s.armL=-stride*1.3;s.armR=stride*1.3;s.elbowL=-1;s.elbowR=-1;s.lean=.62+plant*.07;s.head=-.12;s.tail=-.75;}
  if(state==='stalk'){s.hip=18;s.head=.12;s.lean=.22;s.bob=Math.sin(p*TAU)*1.5;s.legL=-.35+wave*.22;s.legR=-.35-wave*.22;s.kneeL=.9;s.kneeR=.9;s.armL=.55;s.armR=.3;s.elbowL=-1.4;s.elbowR=-1.2;s.tail=-.45;}
  if(state==='jump'){let arc=Math.sin(clamp((p-.1)/.78)*Math.PI);s.lift=arc*66;s.hip=p<.1?12*(p/.1):p>.88?Math.sin((p-.88)/.12*Math.PI)*12:0;s.lean=arc*.12;s.legL=-arc*.6;s.legR=arc*.45;s.kneeL=arc*1.6;s.kneeR=arc*1.25;s.armL=-arc*1.8;s.armR=arc*1.8;s.elbowL=.4;s.elbowR=-.4;s.tail=arc*.7;}
  if(state==='pounce'){let wind=clamp(p/.22),air=Math.sin(clamp((p-.22)/.58)*Math.PI);s.hip=p<.22?wind*23:mix(17,0,clamp((p-.75)/.25));s.lift=air*34;s.lean=p<.22?-.12:air*.85;s.armL=p<.22?-.6:1.5;s.armR=p<.22?.5:1.8;s.elbowL=-.4;s.elbowR=-.5;s.legL=-air*.85;s.legR=-air*.35;s.kneeL=air*.65;s.kneeR=air*1.4;s.head=-air*.18;s.tail=-air*.8;}
- if(state==='attack'){let wind=clamp(p/.25),hit=clamp((p-.25)/.3),recover=clamp((p-.6)/.4);s.lean=p<.25?-.18*wind:mix(.28,0,recover);s.armR=p<.25?mix(.1,-2.2,wind):mix(mix(-2.2,1.9,hit),.1,recover);s.armL=-.65;s.elbowR=p<.3?-1.1:-.2;s.elbowL=-.8;s.head=-s.lean*.4;s.hip=4;s.legL=-.3;s.legR=.35;s.impact=hit;}
+ if(state==='attack'){
+  const ease=(a,b)=>{let t=clamp((p-a)/(b-a));return t*t*(3-2*t)},right=ease(.18,.31),left=ease(.51,.64),recover=ease(.73,1);
+  s.armR=p<.18?mix(.1,2.1,ease(0,.18)):mix(mix(2.1,-3.2,right),.05,ease(.38,.73));
+  s.armL=p<.34?-.6:p<.51?mix(-.6,2.5,ease(.34,.51)):mix(mix(2.5,-3.4,left),-.1,recover);
+  s.elbowR=p<.26?-1.2:.25;s.elbowL=p<.58?.8:-.5;s.lean=p<.34?mix(-.24,.42,right):mix(-.35,.3,left)*(1-recover);s.head=-s.lean*.4;s.hip=9*(1-recover);s.legL=-.35;s.legR=.4;
+  s.swipeHand=p>=.18&&p<=.38?'right':p>=.51&&p<=.73?'left':null;s.impact=s.swipeHand==='right'?Math.sin(clamp((p-.18)/.2)*Math.PI):s.swipeHand==='left'?Math.sin(clamp((p-.51)/.22)*Math.PI):0;
+ }
  if(state==='hurt'){let recoil=Math.sin(p*Math.PI);s.lean=-recoil*.38;s.armL=-recoil*1.2;s.armR=recoil*1.1;s.head=recoil*.25;s.hip=recoil*7;}
  return s;}
 function drawHead(ctx,q,time=0,state='idle',phase=0){ctx.save();let blink=(time*q.tempo%4.7)>4.53,angry=q.style==='crest'||state==='attack',sly=q.style==='shag',smile=q.style==='sweep'||q.style==='flame';

@@ -56,6 +56,8 @@ jobs:
             test-results/browser-results.json
             test-results/browser-performance.json
             test-results/browser-artifacts/**/performance-*.png
+            test-results/browser-artifacts/**/rusty-garden.png
+            test-results/browser-artifacts/**/firepaw-naming.png
             test-results/browser-artifacts/**/camp-start.png
             test-results/browser-artifacts/**/medicine-outside.png
             test-results/browser-artifacts/**/medicine-inside.png
@@ -65,6 +67,7 @@ jobs:
             test-results/browser-artifacts/**/pc-map.png
             test-results/browser-artifacts/**/pc-1280x720.png
             test-results/browser-artifacts/**/character-workshop.png
+            test-results/browser-artifacts/**/rig-*.png
             test-results/browser-artifacts/**/test-failed-1.png
             test-results/browser-artifacts/**/error-context.md
           retention-days: 7

@@ -15,15 +15,21 @@ const structures=[
 const WIDTH=6400,HEIGHT=5200;
 const files={camp:'camp-structures.webp',flora:'forest-flora.webp',interiors:'den-interiors.webp',outcrop:'forest-outcrop.webp',moss:'ground-moss.webp',earth:'ground-earth.webp',water:'ground-water.webp'};
 let assets={},loaded={},failed={};
+// Shared bounded raster LRU. Rebuildable visual data never enters game saves.
+const raster=window.WarriorRasterCache={limit:128*1024*1024,bytes:0,hits:0,misses:0,evictions:0,entries:new Map(),
+ dispose(cv){if(typeof cv.close==='function')cv.close();else{cv.width=1;cv.height=1}},
+ canvas(ctx,w,h){if(typeof OffscreenCanvas!=='undefined')return new OffscreenCanvas(w,h);if(ctx.canvas?.constructor?.name==='CanvasElement')return new ctx.canvas.constructor(w,h);if(typeof document!=='undefined'&&document.createElement){const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}return null},
+ get(key,build){let v=this.entries.get(key);if(v){this.hits++;this.entries.delete(key);this.entries.set(key,v);return v.canvas}this.misses++;const surface=build();if(!surface)return null;const cv=typeof surface.transferToImageBitmap==='function'?surface.transferToImageBitmap():surface;const bytes=cv.width*cv.height*4;if(bytes>this.limit)return cv;while(this.bytes+bytes>this.limit&&this.entries.size){const [k,v]=this.entries.entries().next().value;this.entries.delete(k);this.dispose(v.canvas);this.bytes-=v.bytes;this.evictions++}this.entries.set(key,{canvas:cv,bytes});this.bytes+=bytes;return cv},
+ clear(){for(const v of this.entries.values())this.dispose(v.canvas);this.entries.clear();this.bytes=0},stats(){return{bytes:this.bytes,limit:this.limit,entries:this.entries.size,hits:this.hits,misses:this.misses,evictions:this.evictions}}};
 const api={structures,width:WIDTH,height:HEIGHT,revision:2,debug:false,
  ready:()=>Object.keys(files).every(k=>loaded[k]||failed[k]),
  failures:()=>Object.keys(files).filter(k=>failed[k]),
- setAssets(g,c,f,i,o,m,e,w){assets={ground:g,camp:c,flora:f,interiors:i,outcrop:o,moss:m,earth:e,water:w};for(const k of Object.keys(files))loaded[k]=!!assets[k]},
+ setAssets(g,c,f,i,o,m,e,w){raster.clear();assets={ground:g,camp:c,flora:f,interiors:i,outcrop:o,moss:m,earth:e,water:w};for(const k of Object.keys(files))loaded[k]=!!assets[k]},
  find:id=>structures.find(s=>s.id===id)};
 if(typeof Image!=='undefined')for(const [key,file]of Object.entries(files)){
- const im=new Image();assets[key]=im;im.onload=()=>{loaded[key]=true;notify()};im.onerror=()=>{failed[key]=true;notify()};im.src='assets/'+file+'?v=glade3';
+ const im=new Image();assets[key]=im;im.onload=()=>{loaded[key]=true;notify()};im.onerror=()=>{failed[key]=true;notify()};im.src='assets/'+file+'?v=perf4';
 }
-function notify(){if(window.dispatchEvent&&typeof Event!=='undefined')window.dispatchEvent(new Event('world-art-ready'))}
+function notify(){raster.clear();if(window.dispatchEvent&&typeof Event!=='undefined')window.dispatchEvent(new Event('world-art-ready'))}
 function oval(ctx,x,y,rx,ry,fill){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()}
 // Content crops, not arbitrary pieces. Every exterior is drawn intact at native aspect.
 const bounds={camp:[[8,21,434,420],[7,59,433,410],[10,83,429,402],[6,70,431,403],[8,31,436,393],[7,87,433,397],[8,206,430,379],[8,25,429,395]],flora:[[16,13,494,494],[68,14,428,494],[16,89,489,495],[28,102,481,438],[8,51,499,448],[69,97,460,436]],outcrop:[[13,106,1436,903]]};
@@ -58,7 +64,14 @@ function groundPlan(ctx,time=0){
  ctx.strokeStyle='#e4ebc788';ctx.lineWidth=2;for(let i=0;i<45;i++){const y=(i*119+time*16)%HEIGHT,x=riverX(y);ctx.beginPath();ctx.moveTo(x-22,y);ctx.quadraticCurveTo(x,y-6,x+23,y);ctx.stroke()}
 }
 api.terrain=function(ctx,view,time){
- const p=view.screen(0,0);ctx.fillStyle='#3c593c';ctx.fillRect(0,0,view.W,view.H);ctx.save();ctx.translate(p.x,p.y);ctx.scale(view.zoom,view.zoom*.62);groundPlan(ctx,time);ctx.restore();
+ const p=view.screen(0,0),z=view.zoom,size=512,sh=size*.62;ctx.fillStyle='#3c593c';ctx.fillRect(0,0,view.W,view.H);
+ const x0=Math.max(0,Math.floor(-p.x/z/size)),x1=Math.min(Math.ceil(WIDTH/size)-1,Math.floor((view.W-p.x)/z/size));
+ const y0=Math.max(0,Math.floor(-p.y/(z*.62)/size)),y1=Math.min(Math.ceil(HEIGHT/size)-1,Math.floor((view.H-p.y)/(z*.62)/size));
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+  const cv=raster.get('terrain:'+x+':'+y,()=>{const cv=raster.canvas(ctx,size,Math.ceil(sh));if(!cv)return null;const g=cv.getContext('2d');g.translate(-x*size,-y*sh);g.scale(1,.62);groundPlan(g,0);return cv});
+  if(!cv){ctx.save();ctx.translate(p.x,p.y);ctx.scale(z,z*.62);groundPlan(ctx,time);ctx.restore();return}
+  ctx.drawImage(cv,0,0,size,sh,p.x+x*size*z,p.y+y*sh*z,size*z,sh*z);
+ }
 };
 api.tree=function(ctx,t,view,time,actors=[]){
  if(!loaded.flora)return;const p=view.screen(t.x,t.y),z=view.zoom,h=t.h,b=bounds.flora[t.seed%2],w=h*(b[2]-b[0]+1)/(b[3]-b[1]+1);
@@ -76,22 +89,41 @@ api.fern=function(ctx,x,y,scale,view,time,flowers=false){
 const noise=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
 const trails=structures.filter(s=>s.id!=='prey').map(s=>[2800,3000,s.entry.x,s.entry.y,155]);
 trails.push([4700,4680,5350,3600,140],[4100,2230,5250,1150,120],[1245,2680,1070,3860,105]);
+const trailSegments=[];for(const [a,b,c,d,w]of trails){let px=a,py=b;for(let k=1;k<=8;k++){const t=k/8,u=1-t,nx=u*u*u*a+3*u*u*t*(a+(c-a)*.35)+3*u*t*t*(a+(c-a)*.7)+t*t*t*c,ny=u*u*u*b+3*u*u*t*(b+(d-b)*.1)+3*u*t*t*d+t*t*t*d;const radius=w*.52;trailSegments.push({x:px,y:py,dx:nx-px,dy:(ny-py)*.62,len:(nx-px)**2+((ny-py)*.62)**2,r2:radius**2,l:Math.min(px,nx)-radius,r:Math.max(px,nx)+radius,t:Math.min(py,ny)-radius/.62,b:Math.max(py,ny)+radius/.62});px=nx;py=ny}}
+
 function segmentDistance(x,y,a,b,c,d){const dx=c-a,dy=d-b,k=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a-dx*k,(y-b-dy*k)*.62)}
 function meadowAt(x,y){
  if(Math.abs(x-riverX(y))<140||api.surfaceAt(x,y)||structures.some(s=>Math.abs(x-s.x)<s.w*.57&&y>s.y-390&&y<s.y+105))return 0;
- for(const [a,b,c,d,w]of trails){let px=a,py=b;for(let k=1;k<=8;k++){const t=k/8,u=1-t,nx=u*u*u*a+3*u*u*t*(a+(c-a)*.35)+3*u*t*t*(a+(c-a)*.7)+t*t*t*c,ny=u*u*u*b+3*u*u*t*(b+(d-b)*.1)+3*u*t*t*d+t*t*t*d;if(segmentDistance(x,y,px,py,nx,ny)<w*.52)return 0;px=nx;py=ny}}
+ for(const seg of trailSegments){if(x<seg.l||x>seg.r||y<seg.t||y>seg.b)continue;const dx=x-seg.x,dy=(y-seg.y)*.62,k=Math.max(0,Math.min(1,(dx*seg.dx+dy*seg.dy)/seg.len));if((dx-seg.dx*k)**2+(dy-seg.dy*k)**2<seg.r2)return 0}
+
  return Math.hypot(x-2800,(y-3000)*.8)<390?.35:1;
 }
-let meadow,grassSprites;
-api.meadow=function(view){
- if(!meadow){meadow=[];for(let y=100;y<HEIGHT-80;y+=58)for(let x=100;x<WIDTH-80;x+=62){const n=x+y*13,px=x+noise(n)*51,py=y+noise(n+1)*45,d=meadowAt(px,py);if(noise(n+2)<d*.92)meadow.push({x:px,y:py,s:.58+noise(n+3)*.55,t:noise(n+4)<.15?3:noise(n+5)<.5?4:2})}}
- return meadow.filter(t=>{const p=view.screen(t.x,t.y);return p.x>-130&&p.x<view.W+130&&p.y>0&&p.y<view.H+110});
+let meadowBands;
+function buildMeadow(){
+ meadowBands=new Map();for(let y=100;y<HEIGHT-80;y+=58)for(let x=100;x<WIDTH-80;x+=62){const n=x+y*13,px=x+noise(n)*51,py=y+noise(n+1)*45,d=meadowAt(px,py);if(noise(n+2)>=d*.92)continue;
+  const t={x:px,y:py,s:.58+noise(n+3)*.55,t:noise(n+4)<.15?3:noise(n+5)<.5?4:2},gx=Math.floor(px/384),gy=Math.floor(py/96),key=gx+':'+gy;
+  if(!meadowBands.has(key))meadowBands.set(key,{band:true,key,x:gx*384,y:(gy+1)*96,items:[]});meadowBands.get(key).items.push(t);
+ }
+ for(const band of meadowBands.values()){let l=Infinity,r=-Infinity,top=Infinity,bottom=-Infinity;for(const card of band.items){const b=bounds.flora[card.t],h=(card.t===3?73:78)*card.s,w=h*(b[2]-b[0]+1)/(b[3]-b[1]+1),x=card.x-band.x,y=(card.y-band.y)*.62;l=Math.min(l,x-w*.75-3);r=Math.max(r,x+w*.75+3);top=Math.min(top,y-h-3);bottom=Math.max(bottom,y+10)}band.crop={l:Math.floor(l),top:Math.floor(top),w:Math.ceil(r)-Math.floor(l),h:Math.ceil(bottom)-Math.floor(top)}}
+}
+api.meadow=function(view,actors=[]){
+ if(!meadowBands)buildMeadow();const origin=view.screen(0,0),z=view.zoom,out=[];
+ const x0=Math.floor((-origin.x/z-100)/384),x1=Math.floor(((view.W-origin.x)/z+100)/384),y0=Math.floor(-origin.y/(z*.62)/96)-1,y1=Math.floor(((view.H+100-origin.y)/(z*.62))/96);
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const band=meadowBands.get(x+':'+y);if(!band)continue;
+  // Split only bands sharing an actor's ground-depth interval: exact ordering at feet.
+  if(actors.some(a=>a.y>band.y-96&&a.y<=band.y&&a.x>band.x-130&&a.x<band.x+514))out.push(...band.items);else out.push(band);
+ }return out;
 };
-api.grass=function(ctx,t,view,time,actors=[]){
- if(!loaded.flora)return;const p=view.screen(t.x,t.y),b=bounds.flora[t.t],h=(t.t===3?73:78)*t.s,w=h*(b[2]-b[0]+1)/(b[3]-b[1]+1),z=view.zoom;
- if(!grassSprites){grassSprites={};for(const i of [2,3,4]){const q=bounds.flora[i],cw=Math.ceil(128*(q[2]-q[0]+1)/(q[3]-q[1]+1));let cv;if(typeof OffscreenCanvas!=='undefined')cv=new OffscreenCanvas(cw,128);else if(typeof document!=='undefined'&&document.createElement){cv=document.createElement('canvas');cv.width=cw;cv.height=128}if(cv){tile(cv.getContext('2d'),'flora',i,3,2,0,0,cw,128);grassSprites[i]=cv}}}
+function grassCard(ctx,t,view,time,actors=[]){
+ const p=view.screen(t.x,t.y),b=bounds.flora[t.t],h=(t.t===3?73:78)*t.s,w=h*(b[2]-b[0]+1)/(b[3]-b[1]+1),z=view.zoom;
  const near=actors.some(a=>Math.hypot(a.x-t.x,(a.y-t.y)*.62)<65);
- ctx.save();ctx.translate(p.x,p.y);ctx.scale(z,z);ctx.globalAlpha=near?.42:.94;ctx.transform(1,0,Math.sin(time*.85+t.x*.02)*.035,1,0,0);ctx.strokeStyle='#9aad6688';ctx.lineWidth=1;ctx.beginPath();for(let j=0;j<7;j++){const bx=(noise(t.x+j*7)-.5)*w*1.35,by=noise(t.y+j)*8;ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx+3,by-7,bx+(j%2?5:-3),by-11-noise(j+t.x)*10)}ctx.stroke();if(grassSprites[t.t])ctx.drawImage(grassSprites[t.t],-w/2,-h,w,h);else tile(ctx,'flora',t.t,3,2,-w/2,-h,w,h);ctx.restore();
+ ctx.save();ctx.translate(p.x,p.y);ctx.scale(z,z);ctx.globalAlpha=near?.42:.94;ctx.transform(1,0,Math.sin(time*.85+t.x*.02)*.035,1,0,0);ctx.strokeStyle='#9aad6688';ctx.lineWidth=1;ctx.beginPath();for(let j=0;j<7;j++){const bx=(noise(t.x+j*7)-.5)*w*1.35,by=noise(t.y+j)*8;ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx+3,by-7,bx+(j%2?5:-3),by-11-noise(j+t.x)*10)}ctx.stroke();tile(ctx,'flora',t.t,3,2,-w/2,-h,w,h);ctx.restore();
+}
+api.grass=function(ctx,t,view,time,actors=[]){
+ if(!loaded.flora)return;if(!t.band){grassCard(ctx,t,view,time,actors);return}
+ const cv=raster.get('meadow:'+t.key,()=>{const cv=raster.canvas(ctx,t.crop.w,t.crop.h);if(!cv)return null;const local={zoom:1,screen:(x,y)=>({x:x-t.x-t.crop.l,y:(y-t.y)*.62-t.crop.top})},g=cv.getContext('2d');for(const card of t.items)grassCard(g,card,local,0,[]);return cv});
+ if(!cv){for(const card of t.items)grassCard(ctx,card,view,time,actors);return}
+ const p=view.screen(t.x,t.y),z=view.zoom;ctx.drawImage(cv,p.x+t.crop.l*z,p.y+t.crop.top*z,t.crop.w*z,t.crop.h*z);
 };
 api.atmosphere=function(ctx,view,time,indoors=false){
  const {W,H}=view;ctx.save();
@@ -140,13 +172,14 @@ api.interior=function(ctx,s,view){
 // Each knot maps its painted pixel to an exact world position and support height.
 function surface(id,asset,x,y,w,h,knots,level){
  const path=knots.map(([u,v,z])=>({x:x+(u-.5)*w,y:y+(z-(1-v)*h)/.62,z}));
- const end=path[path.length-1];return{id,asset,x,y,w,h,path,level,summit:{x:end.x,y:end.y,z:end.z,rx:85,ry:48},lane:52};
+ const end=path[path.length-1],bounds={l:Math.min(...path.map(p=>p.x))-85,r:Math.max(...path.map(p=>p.x))+85,t:Math.min(...path.map(p=>p.y))-85,b:Math.max(...path.map(p=>p.y))+85};return{id,asset,x,y,w,h,path,level,bounds,summit:{x:end.x,y:end.y,z:end.z,rx:85,ry:48},lane:52};
 }
 const highrock=structures[0];
 const rock=surface('highrock','camp',highrock.x,highrock.y,highrock.w,highrock.h,[[.03,.98,0],[.12,.91,0],[.20,.71,65],[.31,.53,140],[.42,.35,220],[.63,.115,300]],300);
 const ridge=surface('forest-ridge','outcrop',5300,2150,850,850*798/1424,[[.02,.99,0],[.12,.90,0],[.25,.71,55],[.42,.50,115],[.68,.20,185]],185);
 api.surfaces=[rock,ridge];api.summit=id=>api.surfaces.find(t=>t.id===id)?.summit;
 function supportOn(t,x,y){
+ if(x<t.bounds.l||x>t.bounds.r||y<t.bounds.t||y>t.bounds.b)return null;
  const top=t.summit;if(((x-top.x)/top.rx)**2+((y-top.y)/top.ry)**2<=1)return top.z;
  let best=null;
  for(let i=0;i<t.path.length-1;i++){
@@ -171,7 +204,7 @@ api.rig=function(ctx,view,list=structures){
  ctx.restore();
 };
 api.map=function(ctx,w,h,player,time,large=false,debug=false){
- ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(w/WIDTH,h/HEIGHT);groundPlan(ctx,0);ctx.restore();
+ ctx.clearRect(0,0,w,h);const base=raster.get('map:'+w+':'+h,()=>{const cv=raster.canvas(ctx,w,h);if(!cv)return null;const g=cv.getContext('2d');g.scale(w/WIDTH,h/HEIGHT);groundPlan(g,0);return cv});if(base)ctx.drawImage(base,0,0);else{ctx.save();ctx.scale(w/WIDTH,h/HEIGHT);groundPlan(ctx,0);ctx.restore()}
  ctx.fillStyle='#102b2228';ctx.fillRect(0,0,w,h);const point=(x,y)=>({x:x/WIDTH*w,y:y/HEIGHT*h});
  for(let i=0;i<structures.length;i++){const s=structures[i],p=point(s.entry.x,s.entry.y);oval(ctx,p.x,p.y,large?10:3,large?10:3,'#243e2e');if(large){ctx.fillStyle='#f4d49b';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(String(i+1),p.x,p.y+4)}if(debug){const r=point(s.room.x,s.room.y);ctx.strokeStyle='#6eede0';ctx.beginPath();ctx.ellipse(r.x,r.y,s.room.rx/WIDTH*w,s.room.ry/HEIGHT*h,0,0,7);ctx.stroke()}}
  for(const t of api.surfaces){ctx.strokeStyle='#efd59a';ctx.lineWidth=large?3:1;ctx.beginPath();t.path.forEach((k,i)=>{const p=point(k.x,k.y);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});ctx.stroke()}

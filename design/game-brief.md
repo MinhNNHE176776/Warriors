@@ -19,3 +19,7 @@ Title screen shows the new full-body cast. Start at ThunderClan camp; move to Bl
 
 ## Done criteria
 Characters are visibly bipedal/feline, not recolored copies; fur, markings, body proportions and gesture vary. Movement states come from actual gameplay input; jump has height and landing; hunting has crouch and lunge; attacks show wind-up, swipe and recovery. Motion pauses with modal/dialogue. Story remains completable. Browser evidence must be named separately from source/VM tests.
+
+## Rỉ Sắt origin revision (2026-12-04)
+
+Supersedes the old first minute and six-stage campaign: new game starts in Rỉ Sắt's garden, then follows the opening arc through joining ThunderClan and helping Yellowfang. Six additional painted cats and eleven task-driven NPCs populate the world. See design/gdd/origin-campaign.md. PC is the target; no mobile optimization is required. User-reported stretched arms supersede the continuous arm mesh: arms now rotate as independent fixed-size segments, with body invariance and per-model visual checks.
